@@ -5,12 +5,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Projects from "./pages/Projects";
-import Services from "./pages/Services";
-import Appointment from "./pages/Appointment";
-import NotFound from "./pages/NotFound";
-import ProjectCaseStudy from "./pages/ProjectCaseStudy";
+import { lazy, Suspense } from "react";
+
+const About = lazy(() => import("./pages/About"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Services = lazy(() => import("./pages/Services"));
+const Appointment = lazy(() => import("./pages/Appointment"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ProjectCaseStudy = lazy(() => import("./pages/ProjectCaseStudy"));
 
 const queryClient = new QueryClient();
 
@@ -21,6 +23,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Suspense fallback={<div className="min-h-screen bg-background text-foreground grid place-items-center" role="status">Loading page…</div>}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
@@ -30,6 +33,7 @@ const App = () => (
           <Route path="/appointment" element={<Appointment />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
