@@ -39,7 +39,7 @@ export const about: AboutContent = {
   storyHeading: "My story", storyIntro: "Four parts of the prologue. Open a strip to explore.", closeLabel: "Close story chapter",
   timelineHeading: "Along the way",
   chapters: [
-    { slug: "education", chapter: 1, title: "Education", category: "Foundations", motif: "01", label: "Learning / building", paragraphs: ["UIT · Yangon, Myanmar", "Final-year Computer Science student · Software Engineering", "[TODO: degree title, study dates, relevant coursework, and graduation date.]" ] },
+    { slug: "education", chapter: 1, title: "Education", category: "Foundations", motif: "01", label: "Learning / building", paragraphs: ["UIT · Yangon, Myanmar", "B.C.Sc. (Software Engineering) · Final-year student", "GPA 3.68 / 4.00", "[TODO: study dates, relevant coursework, and graduation date.]" ] },
     { slug: "skills", chapter: 2, title: "Skills", category: "Tools & practice", motif: "</>", label: "From idea to interface", paragraphs: ["Follow a technology to the projects that use it. Expand a tag to see its project links."], skillGroups: [
       { area: "Frontend", skills: [{ name: "React", projects: [devhabit, keyburm] }, { name: "TypeScript", projects: [devhabit, keyburm] }, { name: "Tailwind", projects: [devhabit, keyburm] }] },
       { area: "Backend", skills: [{ name: "TanStack Start", projects: [devhabit] }, { name: "Node.js", projects: [keyburm] }] },

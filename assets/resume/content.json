@@ -10,10 +10,10 @@
   "linkedin": "https://linkedin.com/in/ye-thihaa",
   "profile": "Final-year Software Engineering student at UIT, Yangon, building full-stack web applications, distributed systems, and AI-enabled tools. Focused on clean architecture, practical problem solving, and thoughtful user experiences.",
   "education": {
-    "degree": "B.Sc. in Computer Science (Software Engineering)",
+    "degree": "B.C.Sc. (Software Engineering)",
     "school": "University of Information Technology, Yangon",
     "period": "2022 - 2027",
-    "gpa": "CGPA 3.66 / 4.00"
+    "gpa": "GPA 3.68 / 4.00"
   },
   "skills": [
     { "area": "Frontend", "items": "React, Next.js, TypeScript, JavaScript, Tailwind CSS" },
