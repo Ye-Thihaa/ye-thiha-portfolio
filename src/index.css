@@ -1,4 +1,4 @@
-@font-face { font-family: 'Caveat Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/caveat-brush-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat Brush'; font-style: normal; font-weight: 400; font-display: block; src: url('/fonts/caveat-brush-latin.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/space-grotesk-latin.woff2') format('woff2'); }
 
