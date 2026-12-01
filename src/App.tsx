@@ -10,7 +10,7 @@ import { lazy, Suspense } from "react";
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
 const Services = lazy(() => import("./pages/Services"));
-const Appointment = lazy(() => import("./pages/Appointment"));
+const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ProjectCaseStudy = lazy(() => import("./pages/ProjectCaseStudy"));
 
@@ -35,7 +35,7 @@ const App = () => (
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/contact" element={<Appointment />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/appointment" element={<LegacyContactRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

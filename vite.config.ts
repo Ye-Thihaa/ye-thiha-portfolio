@@ -1,7 +1,31 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import { contactNode } from "./server/contact-node";
+import { readContactEnvironment } from "./server/contact";
+
+function contactApi(mode: string): Plugin {
+  const env = readContactEnvironment({ ...loadEnv(mode, process.cwd(), ""), ...process.env });
+  const middleware = (server: { middlewares: { use: (fn: (req: import("node:http").IncomingMessage, res: import("node:http").ServerResponse, next: () => void) => void) => void } }) => {
+    server.middlewares.use((req, res, next) => {
+      if (req.url?.split("?")[0] === "/api/contact") void contactNode(req, res, env);
+      else next();
+    });
+  };
+  return {
+    name: "portfolio-contact-api",
+    configureServer: middleware,
+    configurePreviewServer(server) {
+      middleware(server);
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query] = (req.url || "").split("?");
+        if (pathname === "/services" || pathname === "/contact") req.url = `${pathname}/index.html${query ? `?${query}` : ""}`;
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => ({
   server: {
@@ -11,7 +35,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), contactApi(mode), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
