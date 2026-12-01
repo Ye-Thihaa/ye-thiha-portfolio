@@ -148,12 +148,6 @@ def generate(destination: Path):
             doc.circle(MAIN_X + 2, my - 5.5, 1, fill=1, stroke=0)
             my = paragraph(bullet, MAIN_X + 10, my, MAIN_W - 10, 8.7, 11.6) - 4
         my = paragraph(project["stack"], MAIN_X, my - 1, MAIN_W, 7.1, 9.8, MUTED, "Mono") - 17
-    more = DATA["more_work"]
-    if my < 94:
-        raise ValueError(f"Insufficient space for additional work: y={my}")
-    rule(MAIN_X, my + 5, MAIN_X + MAIN_W)
-    link(more["title"], more["url"], MAIN_X, my - 9, 8.5, "BodyBold", INK)
-    paragraph(more["description"], MAIN_X + 57, my - 1, MAIN_W - 57, 8.2, 11)
 
     rule(MARGIN, 53, W - MARGIN)
     text(MARGIN, 34, DATA["availability"], 7.5, "Mono", MUTED)
