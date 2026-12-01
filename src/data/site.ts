@@ -14,7 +14,7 @@ export const navigation = [
   { label: "About", path: "/about" },
   { label: "Projects", path: "/projects" },
   { label: "Services", path: "/services" },
-  { label: "Contact", path: "/appointment" },
+  { label: "Contact", path: "/contact" },
 ];
 
 export const home = {

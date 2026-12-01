@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import { lazy, Suspense } from "react";
 
@@ -15,6 +15,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const ProjectCaseStudy = lazy(() => import("./pages/ProjectCaseStudy"));
 
 const queryClient = new QueryClient();
+
+function LegacyContactRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={`/contact${search}${hash}`} replace />;
+}
 
 const App = () => (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -30,7 +35,8 @@ const App = () => (
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/appointment" element={<Appointment />} />
+          <Route path="/contact" element={<Appointment />} />
+          <Route path="/appointment" element={<LegacyContactRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>

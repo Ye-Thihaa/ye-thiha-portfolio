@@ -338,9 +338,9 @@ const Appointment = () => {
   return (
     <Layout>
       <Helmet>
-  <title>Book an Appointment | Ye Thiha</title>
+  <title>Contact Ye Thiha | Full-Stack Developer</title>
   <meta name="description" content="Schedule a consultation with Ye Thiha for web development, UI/UX design, or deployment services." />
-  <link rel="canonical" href="https://ysurf.online/appointment" />
+  <link rel="canonical" href="https://ysurf.online/contact" />
 </Helmet>
       <ScrollProgress />  
       <section className="py-20">

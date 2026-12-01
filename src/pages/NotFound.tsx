@@ -312,7 +312,7 @@ const NotFound = () => {
             <Link to="/" className="nf-btn-primary">
               ← Return Home
             </Link>
-            <Link to="/appointment" className="nf-btn-ghost">
+            <Link to="/contact" className="nf-btn-ghost">
               Contact Me
             </Link>
           </div>

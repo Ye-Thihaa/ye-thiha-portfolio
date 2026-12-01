@@ -343,7 +343,7 @@ const Services = () => {
               Let's discuss your requirements and find the right approach for your goals.
             </p>
             <Button size="lg" asChild>
-              <Link to="/appointment">Book a Consultation</Link>
+              <Link to="/contact">Book a Consultation</Link>
             </Button>
           </FadeInSection>
         </div>

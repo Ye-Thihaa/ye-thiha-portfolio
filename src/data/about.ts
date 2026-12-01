@@ -29,7 +29,7 @@ export const about: AboutContent = {
   identity: "Full-stack developer and final-year CS student in Yangon",
   story: ["[TODO: share what drew you to software engineering and the problems you enjoy solving.]", "[TODO: add a short story about how you work, what you value, and what you want to build next.]"],
   portrait: { src: null, alt: "Portrait of Ye Thiha", placeholder: "[TODO: add your portrait photo]" },
-  actions: { resume: "/resume.pdf", contact: "/appointment", resumeLabel: "Download Resume", contactLabel: "Let's talk" },
+  actions: { resume: "/resume.pdf", contact: "/contact", resumeLabel: "Download Resume", contactLabel: "Let's talk" },
   seo: {
     title: "About Ye Thiha | Full-Stack Developer",
     description: "Meet Ye Thiha, a full-stack developer and final-year Computer Science (Software Engineering) student at UIT in Yangon, Myanmar. Explore his education, skills, and projects.",
