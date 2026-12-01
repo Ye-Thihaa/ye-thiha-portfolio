@@ -1,34 +1,7 @@
-import { GitBranch } from "lucide-react";
-import PixelLogo from "./PixelLogo";
-import { useTheme } from "next-themes";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import { navigation, site } from "@/data/site";
 
-const Footer = () => {
-  return (
-    <footer className="border-t border-border bg-background py-12">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <PixelLogo size={24} />
-            <span className="font-heading text-sm text-muted-foreground">
-              © 2026 ysurf.dev
-            </span>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <a
-              href="https://github.com/Ye-Thihaa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="GitHub"
-            >
-              <GitBranch size={18} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
-
-export default Footer;
+export default function Footer() {
+  return <footer className="site-footer"><div className="site-footer__inner"><div><Link className="site-brand" to="/">{site.name}</Link><p>{site.copyright}</p></div><nav aria-label="Footer navigation">{navigation.map((item) => <Link key={item.path} to={item.path}>{item.label}</Link>)}</nav><div className="site-socials"><a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={20} /></a><a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a><a href={`mailto:${site.email}`} aria-label="Email Ye Thiha"><Mail size={20} /></a></div></div></footer>;
+}

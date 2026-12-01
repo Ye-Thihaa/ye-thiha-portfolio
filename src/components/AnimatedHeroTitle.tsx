@@ -5,7 +5,7 @@ interface AnimatedHeroTitleProps {
   text?: string;
 }
 
-const AnimatedHeroTitle = ({ text = "Ysurf" }: AnimatedHeroTitleProps) => {
+const AnimatedHeroTitle = ({ text = "Ye Thiha" }: AnimatedHeroTitleProps) => {
   const containerRef = useRef<HTMLHeadingElement>(null);
   const lettersRef = useRef<HTMLSpanElement[]>([]);
   const mousePos = useRef({ x: 0, y: 0 });

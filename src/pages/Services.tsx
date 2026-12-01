@@ -296,7 +296,7 @@ const Services = () => {
   return (
     <Layout>
       <Helmet>
-  <title>Services | Ysurf</title>
+  <title>Services | Ye Thiha</title>
   <meta name="description" content="Web design and development services — UI/UX, React frontends, responsive development, and Vercel deployment." />
   <link rel="canonical" href="https://ysurf.online/services" />
 </Helmet>

@@ -1,12 +1,13 @@
 import { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import "@/styles/shell.css";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-16">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-16">{children}</main>
       <Footer />
     </div>
   );

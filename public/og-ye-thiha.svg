@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#252525" stroke-width="1"/></pattern></defs>
+  <rect width="1200" height="630" fill="#080808"/><rect width="1200" height="630" fill="url(#grid)"/>
+  <path d="M870 0L1200 630H540Z" fill="#ffffff03" stroke="#333"/>
+  <rect x="72" y="70" width="156" height="38" rx="19" fill="#080808" stroke="#777"/>
+  <text x="96" y="96" fill="#ccc" font-family="monospace" font-size="18">PORTFOLIO</text>
+  <text x="68" y="300" fill="#f1f1ef" font-family="monospace" font-size="108" font-weight="700" letter-spacing="-8">Ye Thiha.</text>
+  <text x="76" y="368" fill="#bbb" font-family="sans-serif" font-size="32">Full-Stack Developer · AI &amp; Automation · Yangon</text>
+  <path d="M76 478H1124" stroke="#555"/>
+  <text x="76" y="532" fill="#aaa" font-family="monospace" font-size="20">SYSTEMS. INTERFACES. USEFUL SOFTWARE.</text>
+  <text x="1124" y="532" text-anchor="end" fill="#aaa" font-family="monospace" font-size="20">ysurf.online</text>
+</svg>
