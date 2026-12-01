@@ -1,0 +1,68 @@
+{
+  "name": "Ye Thiha",
+  "full_name": "Ye Thiha Htun",
+  "title": "Full-Stack Developer / Software Engineering Student",
+  "location": "Yangon, Myanmar",
+  "phone": "+95 9765 487538",
+  "email": "yethihaahtun@gmail.com",
+  "website": "https://ysurf.online",
+  "github": "https://github.com/Ye-Thihaa",
+  "linkedin": "https://linkedin.com/in/ye-thihaa",
+  "profile": "Final-year Software Engineering student at UIT, Yangon, building full-stack web applications, distributed systems, and AI-enabled tools. Focused on clean architecture, practical problem solving, and thoughtful user experiences.",
+  "education": {
+    "degree": "B.Sc. in Computer Science (Software Engineering)",
+    "school": "University of Information Technology, Yangon",
+    "period": "2022 - 2027",
+    "gpa": "CGPA 3.66 / 4.00"
+  },
+  "skills": [
+    { "area": "Frontend", "items": "React, Next.js, TypeScript, JavaScript, Tailwind CSS" },
+    { "area": "Backend", "items": "Node.js, Express, REST API design" },
+    { "area": "Data / AI", "items": "PostgreSQL, Supabase, Convex, pgvector, LLM integration, n8n, Python" },
+    { "area": "Tools", "items": "Git, Vercel" }
+  ],
+  "coursework": ["Analysis of Algorithms", "Advanced Database Management", "Artificial Intelligence", "Software Quality Management"],
+  "languages": ["Burmese / Native", "English / Intermediate"],
+  "projects": [
+    {
+      "title": "SwarmLens",
+      "label": "Distributed systems",
+      "context": "Team project / CST-8114 / Group 10",
+      "bullets": [
+        "Live-event photo system on three independent servers: gossip replication, CRDT likes, Raft election, quorum reads, and an offline outbox.",
+        "Team benchmarks: 1.89s convergence after a 200-upload burst; 0.29s mean leader re-election."
+      ],
+      "stack": "React / TypeScript / Node.js",
+      "links": [{ "label": "GitHub", "url": "https://github.com/Ye-Thihaa/SwarmLens-ServerPlusClient" }]
+    },
+    {
+      "title": "DevHabit",
+      "label": "Developer analytics",
+      "context": "Team project / Five builders",
+      "bullets": ["Developer performance analytics presented as a navigable 3D Code City, making a team's project activity explorable."],
+      "stack": "React / TypeScript / TanStack Start / Convex / Three.js",
+      "links": [{ "label": "Live", "url": "https://dev-habit-pi.vercel.app/" }, { "label": "GitHub", "url": "https://github.com/Ye-Thihaa/DevHabit" }]
+    },
+    {
+      "title": "DevMatch",
+      "label": "AI-matched job portal",
+      "context": "Semantic search / pgvector embeddings",
+      "bullets": [
+        "Built the frontend and integrated five agents for CV analysis, outreach, screening, re-ranking, and interview scheduling.",
+        "Implemented authentication for two user roles, row-level security, and real-time subscriptions."
+      ],
+      "stack": "TanStack Start / Supabase / pgvector / n8n",
+      "links": []
+    },
+    {
+      "title": "Exam Management System",
+      "label": "Scheduling / admin tools",
+      "context": "University of Information Technology / Student Affairs",
+      "bullets": ["Automated room assignment and seating layouts under capacity and separation constraints; balanced invigilation workload across teaching staff."],
+      "stack": "React / Shadcn UI / Supabase",
+      "links": [{ "label": "GitHub", "url": "https://github.com/Ye-Thihaa/Exam-Rooms" }]
+    }
+  ],
+  "more_work": { "title": "KeyBurm", "description": "Myanmar and English typing practice.", "url": "https://key-burm.vercel.app/" },
+  "availability": "Open to internships and freelance work"
+}
