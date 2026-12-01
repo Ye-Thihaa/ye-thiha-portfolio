@@ -1,166 +1,37 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Code2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import Layout from "@/components/Layout";
-import FadeInSection from "@/components/FadeInSection";
-import heroBg from "@/assets/hero-bg.jpg";
-import AnimatedHeroTitle from "@/components/AnimatedHeroTitle";
-import AnimatedTechPill from "@/components/AnimatedTechPill";
-import AnimatedProjectCard from "@/components/AnimatedProjectCard";
-import TypewriterText from "@/components/TypeWriterText";
-import ShimmerText from "@/components/ShimmerText";
-import ScrollProgress from "@/components/ScrollProgress";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import Layout from "@/components/Layout";
+import Reveal from "@/components/Reveal";
+import StripGallery from "@/components/StripGallery";
+import TypewriterText from "@/components/TypeWriterText";
+import ScrollProgress from "@/components/ScrollProgress";
+import { projects } from "@/data/projects";
+import { about, aboutPerson } from "@/data/about";
+import { home, site } from "@/data/site";
+const heroBg = "/hero-bg.webp";
+import "@/styles/home.css";
 
-const techStack = [
-  "React", "TypeScript", "Node.js", "Laravel",
-  "PostgreSQL", "Supabase", "TailwindCSS", "Docker", "AWS", "GraphQL",
-];
-
-const featuredProjects = [
-  {
-    title: "KeyBurm",
-    description:
-      "Typing practice website supporting Myanmar & English language modes, with multiple test modes including time-based and word-based challenges.",
-    tech: ["React", "TypeScript", "TailwindCSS", "Node.js"],
-    github: "https://github.com/Ye-Thihaa/KeyBurm.git",
-    demo: "https://key-burm.vercel.app/",
-  },
-  {
-    title: "Fusion 11",
-    description:
-      "Myanmar's Next Energy Step — explains SNPP with an interactive Myanmar map, energy usage calculator, and an integrated AI chatbot.",
-    tech: ["React", "TypeScript", "AI / LLM"],
-    github: "https://github.com/Ye-Thihaa/fusion-11.git",
-    demo: "https://fusion-11.vercel.app/",
-  },
-  {
-    title: "Exam Room Generator",
-    description:
-      "University admin dashboard for automated exam room assignment, seating plan generation, and teacher scheduling.",
-    tech: ["React", "Shadcn UI", "Supabase"],
-    github: "https://github.com/Ye-Thihaa/Exam-Rooms.git",
-    demo: "https://exam-rooms.vercel.app/",
-  },
-];
-
-const Index = () => {
-  return (
-    <Layout>
-      <Helmet>
-  <title>Ysurf | Software Engineer</title>
-  <meta name="description" content="Software Engineer specializing in scalable systems, full-stack development, and clean architecture." />
-  <link rel="canonical" href="https://ysurf.online/" />
-</Helmet>
-      <ScrollProgress />
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-10"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <AnimatedHeroTitle text="Ysurf" />
-          <p className="font-mono text-sm md:text-base text-muted-foreground mt-3">
-            <TypewriterText text="Software Engineer · Full Stack Developer" delay={700} speed={42} />
-          </p>
-          <FadeInSection delay={300}>
-            <p className="text-base md:text-lg text-foreground/70 mt-6 max-w-xl leading-relaxed">
-              I architect scalable systems and craft precise software solutions.
-              From database design to pixel-perfect interfaces — I solve problems that matter.
-            </p>
-          </FadeInSection>
-          <FadeInSection delay={400}>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Button size="lg" asChild>
-                <Link to="/projects">View Projects <ArrowRight size={16} className="ml-2" /></Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/appointment">Hire Me</Link>
-              </Button>
-            </div>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* ── Tech Stack ───────────────────────────────────────────────────── */}
-      <section className="section-alt py-20">
-        <div className="container mx-auto px-4">
-          <FadeInSection>
-            <div className="flex items-center gap-2 mb-8">
-              <Code2 size={18} className="text-muted-foreground" />
-              <h2 className="font-heading text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                Tech Stack
-              </h2>
-            </div>
-          </FadeInSection>
-          <div className="flex flex-wrap gap-3">
-            {techStack.map((tech, i) => (
-              <FadeInSection key={tech} delay={i * 50}>
-                <AnimatedTechPill label={tech} />
-              </FadeInSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Featured Projects ─────────────────────────────────────────────── */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <FadeInSection>
-            <h2 className="font-heading text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
-              Featured Work
-            </h2>
-          </FadeInSection>
-          <div className="grid md:grid-cols-3 gap-6">
-            {featuredProjects.map((project, i) => (
-              <AnimatedProjectCard
-                key={project.title}
-                title={project.title}
-                description={project.description}
-                tech={project.tech}
-                github={project.github}
-                demo={project.demo}
-                delay={i * 120}
-              />
-            ))}
-          </div>
-          <FadeInSection delay={300}>
-            <div className="mt-8 text-center">
-              <Button variant="outline" asChild>
-                <Link to="/projects">View All Projects <ArrowRight size={14} className="ml-2" /></Link>
-              </Button>
-            </div>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* ── CTA Banner ───────────────────────────────────────────────────── */}
-      <section className="bg-primary py-16">
-        <div className="container mx-auto px-4 text-center">
-          <FadeInSection>
-            <ShimmerText
-              text="Let's build something exceptional."
-              tag="h2"
-              className="font-heading text-2xl md:text-3xl font-bold text-primary-foreground mb-4"
-            />
-            <p className="text-primary-foreground/70 mb-6 max-w-md mx-auto">
-              Looking for a software engineer who writes clean code and delivers results?
-            </p>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-primary-foreground text-primary-foreground bg-transparent hover:bg-primary-foreground hover:text-primary"
-              asChild
-            >
-              <Link to="/appointment">Book a Consultation</Link>
-            </Button>
-          </FadeInSection>
-        </div>
-      </section>
-    </Layout>
-  );
-};
-
-export default Index;
+export default function Index() {
+  const skills = about.chapters.find((chapter) => chapter.slug === "skills")?.skillGroups || [];
+  return <Layout><Helmet>
+    <title>{site.title}</title><meta name="description" content={site.description} /><meta name="author" content={site.name} />
+    <link rel="canonical" href={`${site.url}/`} /><meta property="og:title" content={site.title} /><meta property="og:description" content={site.description} /><meta property="og:url" content={`${site.url}/`} /><meta property="og:type" content="website" /><meta property="og:image" content={`${site.url}/og-ye-thiha.png`} /><meta property="og:image:alt" content="Ye Thiha — Full-Stack Developer · AI & Automation · Yangon" /><meta name="twitter:title" content={site.title} /><meta name="twitter:description" content={site.description} /><meta name="twitter:image" content={`${site.url}/og-ye-thiha.png`} />
+    <script type="application/ld+json">{JSON.stringify(aboutPerson).replace(/</g, "\\u003c")}</script>
+  </Helmet><ScrollProgress /><div className="home-page">
+    <section className="home-hero" aria-labelledby="home-title"><div className="home-hero__background" style={{ backgroundImage: `url(${heroBg})` }} aria-hidden="true" /><div className="home-container home-hero__content">
+      <div className="home-status chapter-pill"><span aria-hidden="true" />{about.availability}</div>
+      <h1 id="home-title">{site.name}<span aria-hidden="true">.</span></h1>
+      <p className="home-hero__typing"><TypewriterText text={home.typing} /></p>
+      <Reveal delay={.1}><p className="home-hero__tagline">{home.tagline}</p><div className="home-actions"><Link className="project-action project-action--primary" to="/projects">View Projects</Link><Link className="project-action" to="/appointment">Hire Me</Link><a className="home-text-link" href={about.actions.resume} download="Ye-Thiha-Resume.pdf"><Download size={16} />Resume</a></div></Reveal>
+    </div></section>
+    <section className="home-container home-proof" aria-label="At a glance">{home.proof.map((stat, i) => <Reveal key={stat.label} delay={i * .07}><div><strong>{stat.value}</strong><span>{stat.label}</span></div></Reveal>)}</section>
+    <section className="home-container home-section" aria-labelledby="home-projects"><Reveal><div className="home-section__heading"><div><span className="chapter-pill">Selected work</span><h2 className="home-brush" id="home-projects">Projects</h2></div><Link className="home-text-link" to="/projects">View all projects<ArrowUpRight size={16} /></Link></div></Reveal>
+      <StripGallery items={projects} label="Featured project chapters" selectedSlug={null} onSelect={() => undefined} className="home-gallery" renderPoster={(project) => <Link className="project-poster" to={`/projects#project=${project.slug}`} aria-label={`Open ${project.title} case study, chapter ${String(project.chapter).padStart(2, "0")}`}><img src={project.posterImage} alt={project.posterAlt} width={600} height={1500} loading="lazy" decoding="async" /><span className="project-poster__shade" /><span className="project-poster__index">{String(project.chapter).padStart(2, "0")}</span></Link>} renderCaption={(project) => <><span className="chapter-pill">Chapter {project.chapter}</span><h3>{project.title}</h3><p>{project.category}</p></>} />
+    </section>
+    <section className="home-container home-section home-tech" aria-labelledby="home-tech"><Reveal><h2 className="home-brush" id="home-tech">Tech Stack</h2></Reveal><div className="home-tech__groups">{skills.map((group, index) => <Reveal key={group.area} delay={index * .06}><h3>{group.area}</h3><div className="home-tags">{group.skills.map((skill) => <Link key={skill.name} to={`/projects#project=${skill.projects[0].slug}`}>{skill.name}</Link>)}</div>{group.note && <p className="home-todo">{group.note}</p>}</Reveal>)}</div></section>
+    <section className="home-container home-section" aria-labelledby="home-services"><Reveal><h2 className="home-brush" id="home-services">What I do</h2><p className="home-todo">{home.servicesNote}</p></Reveal><div className="home-services">{home.services.map((service, i) => <Reveal key={service.title} delay={i * .08}><article><h3>{service.title}</h3><p>{service.description}</p><Link className="home-text-link" to="/services" aria-label={`Learn more about ${service.title}`}>Learn more<span className="sr-only"> about {service.title}</span><ArrowUpRight size={16} /></Link></article></Reveal>)}</div></section>
+    <section className="home-container home-section" aria-labelledby="home-about"><Reveal><div className="home-prologue"><div className="home-portrait">{about.portrait.src ? <img src={about.portrait.src} srcSet={about.portrait.srcSet} sizes="140px" width={400} height={1400} alt={about.portrait.alt} loading="lazy" decoding="async" /> : <><span aria-hidden="true">YT</span><small>{about.portrait.placeholder}</small></>}</div><div><span className="chapter-pill">Prologue</span><h2 className="home-brush" id="home-about">The person behind the projects.</h2>{home.prologue.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="home-text-link" to="/about">Read my story<ArrowUpRight size={16} /></Link></div></div></Reveal></section>
+    <section className="home-container home-section home-closing" aria-labelledby="home-contact"><Reveal><span className="chapter-pill">Your next chapter</span><h2 className="home-brush" id="home-contact">{home.closing}</h2><div className="home-actions"><Link className="project-action project-action--primary" to="/appointment">Book a Consultation</Link><a className="home-text-link" href={`mailto:${site.email}`}><Mail size={16} />{site.email}</a></div></Reveal></section>
+  </div></Layout>;
+}

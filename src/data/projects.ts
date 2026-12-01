@@ -37,7 +37,7 @@ export interface ProjectData {
   livePreview?: string;
 }
 
-export const projects: ProjectData[] = [
+const projectRecords: ProjectData[] = [
   {
     slug: "swarm-lens",
     chapter: 1,
@@ -118,7 +118,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "keyburm",
-    chapter: 3,
+    chapter: 4,
     title: "KeyBurm",
     category: "Web App",
     posterImage: "/posters/keyburm.svg",
@@ -142,7 +142,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "fusion-11",
-    chapter: 4,
+    chapter: 3,
     title: "Fusion 11",
     category: "AI / Interactive",
     posterImage: "/posters/fusion-11.svg",
@@ -190,4 +190,5 @@ export const projects: ProjectData[] = [
   },
 ];
 
+export const projects = projectRecords.sort((a, b) => a.chapter - b.chapter);
 export const getProject = (slug: string | undefined) => projects.find((project) => project.slug === slug);
