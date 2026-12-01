@@ -1,0 +1,53 @@
+:root {
+  --canvas: #f6f5f2;
+  --surface: #eeece7;
+  --ink: #111;
+  --muted-ink: #5c5a54;
+  --line: #c6c3bb;
+  --line-strong: #77746d;
+  --nav-glass: rgba(246,245,242,.82);
+  --switch-track: #dedbd4;
+  --background: 45 18% 96%;
+  --foreground: 0 0% 7%;
+  --muted-foreground: 45 5% 35%;
+  --border: 44 9% 76%;
+}
+.dark {
+  --canvas: #080808;
+  --surface: #111;
+  --ink: #f1f1ef;
+  --muted-ink: #aaa;
+  --line: #363636;
+  --line-strong: #777;
+  --nav-glass: rgba(10,10,10,.7);
+  --switch-track: #222;
+  --background: 0 0% 3%;
+  --foreground: 0 0% 95%;
+  --muted-foreground: 0 0% 67%;
+  --border: 0 0% 21%;
+}
+html { scrollbar-gutter: stable; scroll-padding-top: 88px; }
+body { background: var(--canvas); color: var(--ink); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 0; } ::view-transition-new(root) { z-index: 1; }
+.theme-crossfade *, .theme-crossfade *::before, .theme-crossfade *::after { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important; }
+html:not(.dark) .home-hero__background { opacity: .07; }
+html:not(.dark) .about-portrait__overlay { background: linear-gradient(180deg, transparent 65%, #f6f5f2cc); }
+html:not(.dark) .about-story-poster__grain { opacity: .08; }
+html:not(.dark) .home-portrait { background: linear-gradient(150deg, var(--surface), var(--canvas)); }
+html:not(.dark) .project-poster { border-color: var(--line-strong); }
+.case-study-page { color: var(--ink); }
+.project-action--primary { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+.project-action--primary:hover { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+.project-action:hover { color: var(--ink); }
+html:not(.dark) .quorum-row--active strong, html:not(.dark) .how-list svg, html:not(.dark) .swarm-diagram__status { color: #17645b; }
+html:not(.dark) .swarm-node { background: #e2eeeb; color: #13544e; border-color: #17645b; }
+html:not(.dark) .swarm-node small { color: #17645b; }
+html:not(.dark) .swarm-node.is-killed { color: #783941; background: #f1e4e6; border-color: #783941; }
+html:not(.dark) .swarm-diagram__action { color: #fff; background: #17645b; }
+.project-action:focus-visible, .project-poster:focus-visible { outline-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .theme-crossfade *, .theme-crossfade *::before, .theme-crossfade *::after { transition: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

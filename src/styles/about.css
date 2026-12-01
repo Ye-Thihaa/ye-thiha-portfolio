@@ -1,10 +1,10 @@
 /* About shares chapter pills, poster primitives, actions and typography with Projects. */
 .about-page {
-  --about-bg: #080808;
-  --about-surface: #111;
-  --about-line: #353535;
-  --about-text: #f1f1ef;
-  --about-muted: #aaa;
+  --about-bg: var(--canvas);
+  --about-surface: var(--surface);
+  --about-line: var(--line);
+  --about-text: var(--ink);
+  --about-muted: var(--muted-ink);
   background: var(--about-bg);
   color: var(--about-text);
   padding: clamp(3rem, 7vw, 7rem) max(1rem, calc((100% - 1280px) / 2)) 5rem;
@@ -12,16 +12,16 @@
 }
 .about-page *, .about-page *::before, .about-page *::after { box-shadow: none; }
 .about-page :is(button, a, summary):focus-visible { outline: 2px solid var(--about-text); outline-offset: 5px; }
-.about-page .chapter-pill { font-size: .75rem; line-height: 1.4; border-color: #606060; color: #bbb; }
+.about-page .chapter-pill { font-size: .75rem; line-height: 1.4; border-color: var(--line-strong); color: var(--muted-ink); }
 .brush-heading { font: italic 400 clamp(5rem, 10vw, 8rem)/.9 "Caveat Brush", cursive; letter-spacing: -.035em; margin: 1rem 0 3rem; }
 .about-hero__row { display: grid; grid-template-columns: minmax(140px, 210px) minmax(0, 1fr); gap: clamp(2rem, 8vw, 8rem); align-items: center; }
-.about-portrait { position: relative; aspect-ratio: 1 / 3.5; margin: 0; overflow: hidden; border: 1px solid var(--about-line); background: #151515; }
+.about-portrait { position: relative; aspect-ratio: 1 / 3.5; margin: 0; overflow: hidden; border: 1px solid var(--about-line); background: var(--surface); }
 .about-portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
 .about-portrait__placeholder { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; padding: 1rem; background: repeating-linear-gradient(125deg, transparent, transparent 60px, #ffffff05 61px, transparent 62px); }
-.about-portrait__placeholder > span { font: 400 clamp(3rem, 6vw, 5rem) "Caveat Brush", cursive; color: #777; }
-.about-portrait__placeholder p { font: .75rem/1.7 "JetBrains Mono", monospace; color: #aaa; text-align: center; }
+.about-portrait__placeholder > span { font: 400 clamp(3rem, 6vw, 5rem) "Caveat Brush", cursive; color: var(--muted-ink); }
+.about-portrait__placeholder p { font: .75rem/1.7 "JetBrains Mono", monospace; color: var(--muted-ink); text-align: center; }
 .about-portrait__overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0000 55%, #080808e0); }
-.about-portrait figcaption { position: absolute; bottom: 1.2rem; left: 1rem; font: .75rem "JetBrains Mono", monospace; color: #bbb; writing-mode: vertical-rl; }
+.about-portrait figcaption { position: absolute; bottom: 1.2rem; left: 1rem; font: .75rem "JetBrains Mono", monospace; color: var(--muted-ink); writing-mode: vertical-rl; }
 .about-hero__copy { max-width: 46rem; }
 .about-hero__copy h2 { font: 600 clamp(3.3rem, 7vw, 6.5rem)/1 "Space Grotesk", sans-serif; letter-spacing: -.065em; margin: 0 0 1.5rem; }
 .about-identity { font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 40rem; }
@@ -40,13 +40,13 @@
 .about-story-gallery .project-card-copy h3 { font-size: 1rem; }
 .about-story-gallery .project-card-copy p { color: var(--about-muted); font-size: .875rem; }
 .about-story-gallery .project-poster:hover { transform: translateY(-3px); }
-.about-story-poster { color: #ddd; background: #181818; }
+.about-story-poster { color: var(--ink); background: var(--surface); }
 .about-story-poster__grain { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 35px, #ffffff09 36px 37px), linear-gradient(135deg, #ffffff0a, transparent 70%); }
-.about-story-poster--skills .about-story-poster__grain { background: repeating-linear-gradient(90deg, transparent 0 30px, #ffffff0a 31px 32px), linear-gradient(170deg, #303030, #121212); }
-.about-story-poster--achievements .about-story-poster__grain { background: radial-gradient(ellipse at 50% 50%, #343434, #121212 70%); }
-.about-story-poster--now .about-story-poster__grain { background: repeating-linear-gradient(130deg, #ffffff07 0 1px, transparent 2px 30px), #111; }
+.about-story-poster--skills .about-story-poster__grain { background: repeating-linear-gradient(90deg, transparent 0 30px, #ffffff0a 31px 32px), linear-gradient(170deg, var(--line), var(--surface)); }
+.about-story-poster--achievements .about-story-poster__grain { background: radial-gradient(ellipse at 50% 50%, #343434, var(--surface) 70%); }
+.about-story-poster--now .about-story-poster__grain { background: repeating-linear-gradient(130deg, #ffffff07 0 1px, transparent 2px 30px), var(--surface); }
 .about-story-poster__motif { position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(3rem, 6vw, 6rem) "Caveat Brush", cursive; color: #c3c3c3; }
-.about-story-poster__label { position: absolute; bottom: 1.3rem; left: 1rem; right: 1rem; color: #aaa; font: .75rem/1.6 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
+.about-story-poster__label { position: absolute; bottom: 1.3rem; left: 1rem; right: 1rem; color: var(--muted-ink); font: .75rem/1.6 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
 .about-story-gallery.strip-gallery--open .project-card-wrap { flex: 0 0 48px; }
 .about-story-gallery.strip-gallery--open .strip-gallery__selected { flex: 1 1 0; gap: 1.5rem; }
 .about-story-gallery .strip-gallery__selected .strip-gallery__poster { flex: 0 0 160px; }
@@ -57,24 +57,24 @@
 .strip-gallery__detail h3 { font: 600 clamp(1.7rem, 3vw, 2.6rem) "Space Grotesk", sans-serif; letter-spacing: -.04em; padding-right: 3rem; margin: 0 0 1.5rem; }
 .strip-gallery__detail p { font-size: 1rem; line-height: 1.7; color: var(--about-muted); margin: 1rem 0; }
 .about-skill-group { margin-top: 1.25rem; }
-.about-skill-group h4 { font: .75rem "JetBrains Mono", monospace; color: #ccc; margin: 0 0 .65rem; }
+.about-skill-group h4 { font: .75rem "JetBrains Mono", monospace; color: var(--muted-ink); margin: 0 0 .65rem; }
 .about-skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
-.about-skill-tags details { border: 1px solid #606060; }
+.about-skill-tags details { border: 1px solid var(--line-strong); }
 .about-skill-tags summary { font-size: .875rem; cursor: pointer; padding: .7rem; min-height: 44px; }
 .about-skill-tags summary::marker { font-size: .65rem; }
 .about-skill-tags ul { list-style: none; margin: 0; padding: 0 .75rem .75rem; }
-.about-skill-tags a { color: #ddd; text-decoration: underline; text-underline-offset: 4px; display: block; padding: .65rem 0; font-size: .875rem; }
+.about-skill-tags a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; display: block; padding: .65rem 0; font-size: .875rem; }
 .about-timeline-section { border-top: 1px solid var(--about-line); padding-top: 3rem; margin-top: 6rem; }
 .about-timeline { display: flex; padding: 2rem 6px 1rem; margin-inline: -6px; overflow-x: auto; scroll-snap-type: x mandatory; min-height: 285px; }
-.about-timeline__stop { position: relative; flex: 1 0 0; min-width: 200px; scroll-snap-align: start; border-top: 1px solid #555; }
-.about-timeline__trigger { display: flex; flex-direction: column; gap: .6rem; text-align: left; position: relative; padding: 1.75rem 1.5rem 1rem .25rem; width: 100%; min-height: 110px; color: #ddd; background: none; border: 0; cursor: pointer; }
-.about-timeline__dot { position: absolute; width: 9px; height: 9px; background: #080808; border: 1px solid #aaa; border-radius: 50%; top: -5px; left: .25rem; transition: background .2s; }
-.about-timeline__trigger[aria-expanded=true] .about-timeline__dot { background: #eee; }
-.about-timeline__period { color: #aaa; font: .75rem "JetBrains Mono", monospace; }
+.about-timeline__stop { position: relative; flex: 1 0 0; min-width: 200px; scroll-snap-align: start; border-top: 1px solid var(--line-strong); }
+.about-timeline__trigger { display: flex; flex-direction: column; gap: .6rem; text-align: left; position: relative; padding: 1.75rem 1.5rem 1rem .25rem; width: 100%; min-height: 110px; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.about-timeline__dot { position: absolute; width: 9px; height: 9px; background: var(--canvas); border: 1px solid var(--muted-ink); border-radius: 50%; top: -5px; left: .25rem; transition: background .2s; }
+.about-timeline__trigger[aria-expanded=true] .about-timeline__dot { background: var(--ink); }
+.about-timeline__period { color: var(--muted-ink); font: .75rem "JetBrains Mono", monospace; }
 .about-timeline__trigger strong { font-weight: 500; font-size: 1rem; }
-.about-timeline__detail { font-size: .875rem; color: #bbb; line-height: 1.6; padding: .75rem; margin-right: 1rem; border: 1px solid var(--about-line); }
+.about-timeline__detail { font-size: .875rem; color: var(--muted-ink); line-height: 1.6; padding: .75rem; margin-right: 1rem; border: 1px solid var(--about-line); }
 .about-closing { margin-top: 4rem; border-top: 1px solid var(--about-line); padding-top: 2.5rem; display: flex; gap: 2rem; justify-content: space-between; align-items: center; }
-.about-closing > a { display: inline-flex; align-items: center; gap: 1rem; font-size: clamp(1.6rem, 3vw, 2.7rem); color: #eee; text-decoration: none; letter-spacing: -.04em; }
+.about-closing > a { display: inline-flex; align-items: center; gap: 1rem; font-size: clamp(1.6rem, 3vw, 2.7rem); color: var(--ink); text-decoration: none; letter-spacing: -.04em; }
 .about-closing svg { width: 1.5rem; height: 1.5rem; transition: transform .3s ease; }
 .about-closing a:hover svg, .about-closing a:focus-visible svg { transform: translate(4px, -4px); }
 @media (max-width: 800px) {
