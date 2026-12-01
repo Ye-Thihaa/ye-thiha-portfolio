@@ -99,7 +99,7 @@ def generate(destination: Path):
     text(MARGIN, H - 87, DATA["name"], 31, "Mono")
     text(MARGIN, H - 109, DATA["title"], 8.2, "Mono", MUTED)
     text(MARGIN, H - 126, DATA["full_name"] + " / " + DATA["location"], 8.6, "Body", MUTED)
-    link("ysurf.online", DATA["website"], MARGIN, H - 147)
+    link(DATA["website"].split("://", 1)[-1].rstrip("/"), DATA["website"], MARGIN, H - 147)
     link(DATA["email"], "mailto:" + DATA["email"], 122, H - 147)
     link(DATA["phone"], "tel:+959765487538", 354, H - 147)
     link("github.com/Ye-Thihaa", DATA["github"], MARGIN, H - 163)
