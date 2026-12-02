@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style id="portfolio-intro-critical">
       html { scrollbar-gutter: stable; }
+      /* Noninteractive focus destinations must not outline the whole page. */
+      #root:focus, #main-content:focus { outline: none; }
       #portfolio-intro { display: none; }
       html.intro-pending, html.intro-pending body { overflow: hidden; }
       .intro-pending #portfolio-intro { --canvas: #0a0a0a; --ink: #f1f1ef; --muted-ink: #aaa; display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: "JetBrains Mono", monospace; }
