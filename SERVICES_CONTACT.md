@@ -2,7 +2,7 @@
 
 ## Content
 
-Edit offer records, proposed tools, timelines, process descriptions, and FAQ answers in `src/data/services.ts`. Slugs drive both the service dropdown and `/contact?type=project&service=<slug>` links. All unconfirmed claims remain TODOs. Edit response time and booking details in `src/data/contact.ts`; `VITE_BOOKING_URL` can also supply a real HTTPS booking link.
+Edit offer records, descriptions, proposed tools, timelines, process descriptions, and FAQ answers in `src/data/services.ts`. Home, Services, Contact, validation, and Services metadata use this shared source. The four slugs are `web-services`, `mobile-apps`, `chatbot-automation`, and `seo-maintenance`. `/services#<slug>` opens the matching panel; closing clears the hash and restores its trigger. Slugs also drive the service dropdown and `/contact?type=project&service=<slug>` links. All unconfirmed claims remain TODOs. Edit response time and booking details in `src/data/contact.ts`; `VITE_BOOKING_URL` can also supply a real HTTPS booking link.
 
 `StripGallery` provides desktop expansion, focus containment, Escape handling, and trigger restoration. On screens below 768px, service strips open a native full-screen dialog with body scroll locked. The process rail snaps horizontally on small screens. FAQs use native keyboard-accessible details/summary controls.
 

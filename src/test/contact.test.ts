@@ -2,12 +2,18 @@
 import { describe, expect, it, vi } from "vitest";
 import { handleContact } from "../../server/contact";
 import { contactSchema, inquiryPrefill } from "@/lib/contact-schema";
+import { services } from "@/data/services";
 
-const valid = { type: "project", name: "Test Visitor", email: "visitor@example.com", service: "ai-automation", description: "A project inquiry for a workflow integration.", requestId: "3c89e1a5-e1f6-4ead-9645-b498bdc38ed0" };
+const valid = { type: "project", name: "Test Visitor", email: "visitor@example.com", service: "chatbot-automation", description: "A project inquiry for a workflow integration.", requestId: "3c89e1a5-e1f6-4ead-9645-b498bdc38ed0" };
 const env = { RESEND_API_KEY: "test-key", CONTACT_FROM: "Portfolio <sender@example.com>", CONTACT_TO: "owner@example.com" };
 const request = (body: unknown, origin = "https://ysurf.online") => new Request("https://ysurf.online/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) });
 
 describe("contact delivery boundary", () => {
+  it.each(services)("prefills and accepts the shared $slug service", (service) => {
+    const prefill = inquiryPrefill(`?type=project&service=${service.slug}`);
+    expect(prefill.service).toBe(service.slug);
+    expect(contactSchema.safeParse({ ...valid, service: prefill.service }).success).toBe(true);
+  });
   it("validates on the server and rejects unexpected origins without contacting a provider", async () => {
     const send = vi.fn();
     expect((await handleContact(request({ ...valid, email: "invalid" }), env, send)).status).toBe(400);
@@ -37,7 +43,7 @@ describe("contact delivery boundary", () => {
     expect(send).toHaveBeenCalledTimes(1);
   });
   it("prefills supported query values and validates the job branch independently", () => {
-    expect(inquiryPrefill("?type=project&service=ai-automation&project=SwarmLens")).toEqual({ type: "project", service: "ai-automation", project: "SwarmLens" });
+    expect(inquiryPrefill("?type=project&service=chatbot-automation&project=SwarmLens")).toEqual({ type: "project", service: "chatbot-automation", project: "SwarmLens" });
     expect(inquiryPrefill("?type=unknown&service=unknown").service).toBe("");
     const job = { ...valid, type: "job", company: "Example team", role: "Software intern", message: "We would like to discuss an internship opportunity.", postingLink: "https://example.com/role" };
     expect(contactSchema.safeParse(job).success).toBe(true);

@@ -1,16 +1,49 @@
 export interface ServiceOffer {
-  slug: string; chapter: number; title: string; category: string; motif: string;
-  audience: string; deliverables: string[]; timeline: string; tech: string[]; projectSlugs: string[];
+  slug: string; chapter: number; title: string; description: string; category: string; motif: string;
+  audience: string; deliverables: string[]; timeline: string; tech: string[]; projectSlugs: string[]; projectNote?: string;
 }
 export const services: ServiceOffer[] = [
-  { slug: "full-stack", chapter: 1, title: "Full-Stack Web Apps", category: "From interface to database", motif: "</>", audience: "[TODO: confirm ideal clients and project types]", deliverables: ["[TODO: confirm application scope, deployment, and handover deliverables]"], timeline: "[TODO: confirm typical timeline after scope review]", tech: ["React", "TypeScript", "Node.js", "Tailwind"], projectSlugs: ["keyburm", "devhabit"] },
-  { slug: "ai-automation", chapter: 2, title: "AI Chatbots and Automation", category: "Connected workflows", motif: "{↔}", audience: "[TODO: confirm teams and workflows this offer serves]", deliverables: ["[TODO: confirm chatbot, workflow, and integration deliverables]"], timeline: "[TODO: confirm typical timeline after scope review]", tech: ["[TODO: confirm n8n]", "[TODO: confirm Telegram]", "[TODO: confirm Messenger]", "AI / LLM"], projectSlugs: ["fusion-11"] },
-  { slug: "dashboards-admin", chapter: 3, title: "Dashboards and Admin Tools", category: "Clarity for operations", motif: "[▦]", audience: "[TODO: confirm operational teams and admin use cases]", deliverables: ["[TODO: confirm dashboards, permissions, and reporting scope]"], timeline: "[TODO: confirm typical timeline after scope review]", tech: ["React", "TypeScript", "Supabase", "Shadcn UI"], projectSlugs: ["exam-room-generator", "devhabit"] },
-  { slug: "data-computer-vision", chapter: 4, title: "Data and Computer Vision Tools", category: "From inputs to insight", motif: "◎", audience: "[TODO: confirm data and computer vision use cases]", deliverables: ["[TODO: confirm data pipelines, models, and evaluation deliverables]"], timeline: "[TODO: confirm typical timeline after scope review]", tech: ["[TODO: confirm data and computer vision stack]"], projectSlugs: [] },
+  {
+    slug: "web-services", chapter: 1, title: "Web Services", category: "From interface to database", motif: "</>",
+    description: "Fast, responsive websites and web apps, from database design to a clear, polished interface.",
+    audience: "For people and teams who need a clear website, a useful web app, or a better way to manage their work online.",
+    deliverables: ["A responsive interface built around your core user flows.", "Database design and API integrations where the project needs them.", "Deployment, setup notes, and a walkthrough so you can take over with confidence."],
+    timeline: "I estimate the schedule after we agree on the pages, integrations, and release scope. [TODO: confirm typical delivery range]",
+    tech: ["React", "TypeScript", "Astro", "Node.js", "Next.js", "[TODO: confirm framework, database, and hosting for your scope]"],
+    projectSlugs: ["devhabit", "keyburm", "exam-room-generator"],
+  },
+  {
+    slug: "mobile-apps", chapter: 2, title: "Mobile App Development", category: "From idea to release", motif: "[▯]",
+    description: "Cross-platform mobile apps built for real users, from idea to a working release.",
+    audience: "For teams turning a focused idea into a mobile app, or bringing an existing service to people on their phones.",
+    deliverables: ["A cross-platform app with focused navigation and usable screens.", "Connections to the APIs and data your app needs.", "A tested release build and handover notes. [TODO: confirm target platforms and store submission scope]"],
+    timeline: "I plan milestones around the main screens, device features, and release requirements. [TODO: confirm typical delivery range]",
+    tech: ["React Native", "TypeScript", "[TODO: confirm backend, native integrations, and release tooling]"],
+    projectSlugs: [], projectNote: "[TODO: confirm a mobile project to feature]",
+  },
+  {
+    slug: "chatbot-automation", chapter: 3, title: "Chatbot & Automation", category: "Connected workflows", motif: "{↔}",
+    description: "Chatbots for Telegram and Messenger, plus n8n workflows that remove repetitive work.",
+    audience: "For people and teams spending time on repeat questions, manual updates, and tasks that should connect across their tools.",
+    deliverables: ["A chatbot conversation flow built around the task people need to complete.", "n8n workflows connecting the agreed tools, with practical error handling.", "Setup documentation and a walkthrough of the workflow and its handover."],
+    timeline: "I map the workflow first, then estimate around the integrations and testing needed. [TODO: confirm typical delivery range]",
+    tech: ["n8n", "Telegram", "Messenger", "Node.js", "[TODO: confirm APIs, model provider if needed, and hosting]"],
+    projectSlugs: ["fusion-11"], projectNote: "Fusion 11 includes an AI chatbot. [TODO: confirm project slugs demonstrating n8n, Telegram, and Messenger]",
+  },
+  {
+    slug: "seo-maintenance", chapter: 4, title: "SEO & Maintenance", category: "Keep improving", motif: "↗",
+    description: "Search optimization, performance tuning, updates, and ongoing support to keep your site healthy and discoverable.",
+    audience: "For people with an existing site who want clearer search previews, faster pages, and a practical plan for keeping things up to date.",
+    deliverables: ["A prioritized review of technical SEO, accessibility, and page performance.", "Agreed improvements to metadata, images, loading behavior, and site structure.", "An update log and maintenance handover. [TODO: confirm ongoing support scope and cadence]"],
+    timeline: "I scope the first review separately from follow-up fixes and ongoing support. [TODO: confirm turnaround and maintenance cadence]",
+    tech: ["[TODO: confirm audit tools, analytics, and deployment access for your site]"],
+    projectSlugs: [], projectNote: "[TODO: confirm a project demonstrating SEO and maintenance work]",
+  },
 ];
 export const servicePage = {
-  intro: "Web apps, useful automation, and focused tools — shaped around the problem you need to solve.",
-  note: "[TODO: confirm these offers, deliverables, tools, and timelines]",
+  intro: "Websites, mobile apps, connected workflows, and ongoing care — shaped around the problem you need to solve.",
+  description: "Web Services, Mobile App Development, Chatbot & Automation, and SEO & Maintenance by Ye Thiha. Explore the scope and discuss your project.",
+  note: "Draft scopes to start the conversation. [TODO: confirm timelines, project-specific tools, and support arrangements]",
   process: [
     { title: "Discover", description: "Understand the problem, constraints, and what success means." },
     { title: "Design", description: "Map the flow and agree on a focused direction." },

@@ -1,9 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { site } from "../src/data/site";
+import { servicePage } from "../src/data/services";
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const pages = [
-  { slug: "services", title: "Services", description: "Explore Ye Thiha's proposed web app, automation, dashboard, and data-tool services. Discuss your project scope and request a quote." },
+  { slug: "services", title: "Services", description: servicePage.description },
   { slug: "contact", title: "Contact", description: "Contact Ye Thiha in Yangon about a project, freelance work, or an internship opportunity. Share your requirements or connect directly by email." },
 ];
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
