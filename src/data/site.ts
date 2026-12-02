@@ -1,8 +1,8 @@
 export const site = {
   name: "Ye Thiha",
-  title: "Ye Thiha | Full-Stack Software Engineer",
+  title: "Ye Thiha | Full-Stack Developer",
   description: "Ye Thiha is a full-stack developer and final-year CS student in Yangon, Myanmar, building AI-powered web apps, automation, and distributed systems.",
-  url: "https://ysurf.online",
+  url: "https://yethiha.vercel.app",
   email: "yethihaahtun@gmail.com",
   github: "https://github.com/Ye-Thihaa",
   linkedin: "https://linkedin.com/in/ye-thihaa",
