@@ -1,16 +1,19 @@
-.intro-curtain { position: absolute; inset-inline: 0; height: calc(50% + 1px); background: var(--canvas); }
-.intro-curtain--top { top: 0; }.intro-curtain--bottom { bottom: 0; }
-.intro-composition { position: absolute; inset: 0; display: grid; place-items: center; }
+.intro-clip-defs { position: absolute; pointer-events: none; }
+.intro-scene { position: absolute; inset: 0; background: var(--canvas); overflow: hidden; }
+.intro-grid { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#ffffff30 1px, transparent 1px), linear-gradient(90deg, #ffffff30 1px, transparent 1px); background-size: 48px 48px; }
 .intro-chapter { position: absolute; top: max(1.5rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); color: var(--muted-ink); border-color: #777; font-size: .7rem; }
-.intro-line { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ffffff40; transform-origin: left; }
-.intro-posters { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1vw, 12px); width: min(86vw, 860px); }
-.intro-poster { flex: 1 1 0; min-width: 0; max-width: 150px; aspect-ratio: 2 / 5; overflow: hidden; border: 1px solid #555; }
-.intro-poster img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.65); }
+.intro-line { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ffffff40; transform: scaleX(0); transform-origin: left; }
+.intro-cursor { position: absolute; top: calc(50% - 2.5rem); left: 50%; color: var(--ink); font-size: 1.1rem; opacity: 0; }
+.intro-terminal { position: absolute; left: 50%; top: calc(50% + 1.25rem); transform: translateX(-50%); width: min(88vw, 40rem); opacity: 0; color: var(--muted-ink); font: clamp(.6rem, 1vw, .8rem)/2 "JetBrains Mono", monospace; }
+.intro-terminal p { min-height: 2em; margin: 0; white-space: pre-wrap; }
+.intro-panels { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1vw, 12px); padding-inline: 7vw; }
+.intro-panel { flex: 1 1 0; min-width: 0; max-width: 150px; aspect-ratio: 2 / 5; background: #111; border: 1px solid #ffffff26; transform: translateY(110vh); }
 .intro-wordmark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 1rem; pointer-events: none; }
-.intro-wordmark > div > p { margin: 0; color: var(--ink); font: italic 400 clamp(3.75rem, 10vw, 8rem)/1.15 "Caveat Brush", cursive; letter-spacing: -.025em; }
-.intro-wordmark span { color: var(--muted-ink); }
-.intro-wordmark .intro-subtitle { margin: 1rem 0 0; max-width: 38ch; color: var(--ink); font: .75rem/1.8 "JetBrains Mono", monospace; }
-.intro-revealing #root :is(.site-header, .home-hero__content) { animation: intro-page-arrival var(--intro-page-reveal-duration) var(--intro-entrance-ease) both; }
-@keyframes intro-page-arrival { from { opacity: .65; } to { opacity: 1; } }
-@media (max-width: 540px) { .intro-wordmark .intro-subtitle { font-size: .65rem; max-width: 30ch; } }
-@media (prefers-reduced-motion: reduce) { .intro-revealing #root :is(.site-header, .home-hero__content) { animation: none; } }
+.intro-name { display: flex; align-items: baseline; white-space: pre; color: var(--ink); font: italic 400 clamp(3.75rem, 10vw, 8rem)/1.15 "Caveat Brush", cursive; letter-spacing: -.025em; }
+.intro-letter { display: inline-block; clip-path: inset(0 100% 0 0); }
+.intro-dot { display: inline-block; flex: 0 0 .09em; width: .09em; height: .09em; border-radius: 50%; background: currentColor; margin-left: .025em; opacity: 0; }
+.intro-role-window { margin-top: 1rem; height: 1.8em; overflow: hidden; opacity: 0; color: var(--ink); font: .75rem/1.8 "JetBrains Mono", monospace; }
+.intro-role-track p { height: 1.8em; margin: 0; }
+.intro-revealing #root .site-header { opacity: var(--intro-nav-opacity, 1); }
+@media (max-width: 540px) { .intro-panels .intro-panel:last-child { display: none; }.intro-role-window { font-size: .65rem; } }
+@media (prefers-reduced-motion: reduce) { .intro-revealing #root .site-header { opacity: 1; } }

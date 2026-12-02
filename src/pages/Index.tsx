@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import StripGallery from "@/components/StripGallery";
 import TypewriterText from "@/components/TypeWriterText";
 import ScrollProgress from "@/components/ScrollProgress";
+import IntroHeroName from "@/components/IntroHeroName";
 import { projects } from "@/data/projects";
 import { about, aboutPerson } from "@/data/about";
 import { home, site } from "@/data/site";
@@ -22,7 +23,7 @@ export default function Index() {
   </Helmet><ScrollProgress /><div className="home-page">
     <section className="home-hero" aria-labelledby="home-title"><div className="home-hero__background" style={{ backgroundImage: `url(${heroBg})` }} aria-hidden="true" /><div className="home-container home-hero__content">
       <div className="home-status chapter-pill"><span aria-hidden="true" />{about.availability}</div>
-      <h1 id="home-title">{site.name}<span aria-hidden="true">.</span></h1>
+      <IntroHeroName name={site.name} />
       <p className="home-hero__typing"><TypewriterText text={home.typing} /></p>
       <Reveal delay={.1}><p className="home-hero__tagline">{home.tagline}</p><div className="home-actions"><Link className="project-action project-action--primary" to="/projects">View Projects</Link><Link className="project-action" to="/contact">Hire Me</Link><a className="home-text-link" href={about.actions.resume} download="Ye-Thiha-Resume.pdf"><Download size={16} />Resume</a></div></Reveal>
     </div></section>
