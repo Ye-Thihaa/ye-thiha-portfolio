@@ -9,10 +9,10 @@ export default function AboutStory() {
     {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     {chapter.skillGroups?.map((group) => <div className="about-skill-group" key={group.area}>
       <h4>{group.area}</h4>
-      <div className="about-skill-tags">{group.skills.map((skill) => <details key={skill.name}>
+      <div className="about-skill-tags">{group.skills.map((skill) => skill.projects.length ? <details key={skill.name}>
         <summary>{skill.name}<span aria-hidden="true"> +</span></summary>
         <ul>{skill.projects.map((project) => <li key={project.slug}><Link to={`/projects#project=${project.slug}`}>{project.title}</Link></li>)}</ul>
-      </details>)}</div>
+      </details> : <span key={skill.name}>{skill.name}</span>)}</div>
       {group.note && <p>{group.note}</p>}
     </div>)}
   </>;

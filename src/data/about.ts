@@ -23,6 +23,8 @@ const project = (title: string, slug: string) => ({ title, slug });
 const devhabit = project("DevHabit", "devhabit");
 const keyburm = project("KeyBurm", "keyburm");
 const fusion = project("Fusion 11", "fusion-11");
+const swarm = project("SwarmLens", "swarm-lens");
+const exam = project("Exam Room Generator", "exam-room-generator");
 
 export const about: AboutContent = {
   name: "Ye Thiha", heading: "About", prologue: "Prologue",
@@ -40,12 +42,34 @@ export const about: AboutContent = {
   timelineHeading: "Along the way",
   chapters: [
     { slug: "education", chapter: 1, title: "Education", category: "Foundations", motif: "01", label: "Learning / building", paragraphs: ["UIT · Yangon, Myanmar", "B.C.Sc. (Software Engineering) · Final-year student", "GPA 3.68 / 4.00", "[TODO: study dates, relevant coursework, and graduation date.]" ] },
-    { slug: "skills", chapter: 2, title: "Skills", category: "Tools & practice", motif: "</>", label: "From idea to interface", paragraphs: ["Follow a technology to the projects that use it. Expand a tag to see its project links."], skillGroups: [
-      { area: "Frontend", skills: [{ name: "React", projects: [devhabit, keyburm] }, { name: "TypeScript", projects: [devhabit, keyburm] }, { name: "Tailwind", projects: [devhabit, keyburm] }] },
-      { area: "Backend", skills: [{ name: "TanStack Start", projects: [devhabit] }, { name: "Node.js", projects: [keyburm] }] },
-      { area: "Data / AI", skills: [{ name: "Convex", projects: [devhabit] }, { name: "AI / LLM", projects: [fusion] }] },
-      { area: "Automation", skills: [], note: "[TODO: automation tools and the projects that used them.]" },
-      { area: "DevOps", skills: [{ name: "Vercel", projects: [devhabit] }] },
+    { slug: "skills", chapter: 2, title: "Skills", category: "Tools & practice", motif: "</>", label: "From idea to interface", paragraphs: ["The tools I work with. Expand a tag with a + to explore projects with confirmed usage."], skillGroups: [
+      { area: "Frontend", skills: [
+        { name: "React", projects: [swarm, devhabit, fusion, keyburm, exam] },
+        { name: "React Native", projects: [] },
+        { name: "TypeScript", projects: [swarm, devhabit, fusion, keyburm] },
+        { name: "Three.js", projects: [devhabit] },
+        { name: "Astro", projects: [] },
+        { name: "Vite", projects: [] },
+      ] },
+      { area: "Backend", skills: [
+        { name: "Node.js", projects: [swarm, keyburm] },
+        { name: "Next.js", projects: [] },
+        { name: "NestJS", projects: [] },
+        { name: "Python", projects: [] },
+      ] },
+      { area: "Data / AI", skills: [
+        { name: "Convex", projects: [devhabit] },
+        { name: "Neon", projects: [] },
+        { name: "Supabase", projects: [exam] },
+        { name: "Firebase", projects: [] },
+      ] },
+      { area: "DevOps", skills: [
+        { name: "GitHub", projects: [] },
+        { name: "Vercel", projects: [devhabit] },
+        { name: "Render", projects: [] },
+        { name: "Railway", projects: [] },
+        { name: "Docker", projects: [] },
+      ] },
     ] },
     { slug: "achievements", chapter: 3, title: "Achievements", category: "Shared milestones", motif: "*", label: "Built with others", paragraphs: ["[TODO: hackathon names, years, teams, and verified results.]", "[TODO: project shows, exhibitions, and what you presented.]" ] },
     { slug: "now", chapter: 4, title: "Now", category: "Work in progress", motif: "_", label: "Still writing", paragraphs: ["[TODO: what you're currently building.]", "[TODO: what you're learning and the questions you're exploring.]" ] },

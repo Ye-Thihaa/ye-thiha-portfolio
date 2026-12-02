@@ -34,10 +34,10 @@
 .home-gallery .project-card-copy { padding-block: 1rem; }
 .home-gallery .project-card-copy h3 { font-size: 1rem; }.home-gallery .project-card-copy p { color: var(--muted-ink); font-size: .875rem; }
 .home-tech { border-block: 1px solid var(--home-line); }
-.home-tech__groups { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 1.8rem; }
+.home-tech__groups { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.8rem; }
 .home-tech h3 { color: var(--muted-ink); font: .75rem "JetBrains Mono", monospace; margin-bottom: 1.2rem; }
 .home-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-.home-tags a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line-strong); padding: .6rem .75rem; color: var(--muted-ink); font-size: .875rem; text-decoration: none; transition: border-color .2s, background .2s; }
+.home-tags :is(a,span) { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line-strong); padding: .6rem .75rem; color: var(--muted-ink); font-size: .875rem; text-decoration: none; transition: border-color .2s, background .2s; }
 .home-tags a:hover { border-color: var(--muted-ink); background: var(--surface); }
 .home-todo { color: var(--muted-ink); font-size: .875rem; line-height: 1.6; margin: 0 0 1.5rem; }
 .home-services { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
