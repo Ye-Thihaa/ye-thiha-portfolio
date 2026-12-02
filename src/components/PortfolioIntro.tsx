@@ -6,9 +6,11 @@ import { projects } from "@/data/projects";
 import type {} from "@/lib/portfolio-intro";
 import "@/styles/intro.css";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+// Edit INTRO_TIMING and SPEED at the top of src/lib/portfolio-intro.ts.
+const seconds = (milliseconds: number) => milliseconds / 1000;
 
 export default function PortfolioIntro() {
+  const timing = window.__portfolioIntroTiming;
   const location = useLocation();
   const initialRoute = useRef(location.key);
   const [active, setActive] = useState(() => window.__portfolioIntro?.active === true);
@@ -17,9 +19,9 @@ export default function PortfolioIntro() {
 
   useLayoutEffect(() => {
     const controller = window.__portfolioIntro;
-    if (!active || !controller?.active) { setActive(false); return; }
+    if (!active || !controller?.active || !timing) { setActive(false); return; }
     controller.attach();
-    if (performance.now() - controller.startedAt >= 1550) controller.reveal();
+    if (performance.now() - controller.startedAt >= timing.curtain.delay) controller.reveal();
     const ended = () => setActive(false);
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionChanged = () => { if (media.matches) controller.finish("reduced-motion"); };
@@ -38,22 +40,24 @@ export default function PortfolioIntro() {
       media.removeEventListener("change", motionChanged);
       preloads.forEach((link) => link.remove());
     };
-  }, [active, posters]);
+  }, [active, posters, timing]);
 
   useEffect(() => {
     if (location.pathname !== "/" || location.key !== initialRoute.current) window.__portfolioIntro?.finish("navigation");
   }, [location.key, location.pathname]);
 
   const target = document.getElementById("portfolio-intro-art");
-  if (!active || !target) return null;
+  if (!active || !target || !timing) return null;
+  const ease = timing.easing.entrance;
+  const compositionDuration = timing.composition.fadeDelay + timing.composition.fadeDuration;
   return createPortal(<>
-    <motion.div className="intro-curtain intro-curtain--top" initial={{ y: "0%" }} animate={{ y: "-101%" }} transition={{ delay: 1.55 - elapsed, duration: .65, ease }} />
-    <motion.div className="intro-curtain intro-curtain--bottom" initial={{ y: "0%" }} animate={{ y: "101%" }} transition={{ delay: 1.55 - elapsed, duration: .65, ease }} />
-    <motion.div className="intro-composition" initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0] }} transition={{ delay: -elapsed, duration: 2.05, times: [0, .8, 1], ease }}>
+    <motion.div className="intro-curtain intro-curtain--top" initial={{ y: "0%" }} animate={{ y: "-101%" }} transition={{ delay: seconds(timing.curtain.delay) - elapsed, duration: seconds(timing.curtain.duration), ease: timing.easing.curtain }} />
+    <motion.div className="intro-curtain intro-curtain--bottom" initial={{ y: "0%" }} animate={{ y: "101%" }} transition={{ delay: seconds(timing.curtain.delay) - elapsed, duration: seconds(timing.curtain.duration), ease: timing.easing.curtain }} />
+    <motion.div className="intro-composition" initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0] }} transition={{ delay: -elapsed, duration: seconds(compositionDuration), times: [0, timing.composition.fadeDelay / compositionDuration, 1], ease }}>
       <span className="intro-chapter chapter-pill">Chapter 0</span>
-      <motion.div className="intro-line" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: -elapsed, duration: .45, ease }} />
-      <div className="intro-posters">{posters.map((project, index) => <motion.div className="intro-poster" key={project.slug} initial={{ y: "110vh", opacity: 0, scale: .96 }} animate={{ y: 0, opacity: .5, scale: 1 }} transition={{ delay: .2 + index * .08 - elapsed, duration: .65, ease }}><img src={project.posterImage} alt="" width={600} height={1500} decoding="async" /></motion.div>)}</div>
-      <div className="intro-wordmark"><motion.div initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ delay: .65 - elapsed, duration: .5, ease }}><p>Ye Thiha<span>.</span></p></motion.div><motion.p className="intro-subtitle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 - elapsed, duration: .4 }}>Full-Stack Developer · AI &amp; Automation</motion.p></div>
+      <motion.div className="intro-line" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: seconds(timing.line.delay) - elapsed, duration: seconds(timing.line.duration), ease }} />
+      <div className="intro-posters">{posters.map((project, index) => <motion.div className="intro-poster" key={project.slug} initial={{ y: "110vh", opacity: 0, scale: .96 }} animate={{ y: 0, opacity: .5, scale: 1 }} transition={{ delay: seconds(timing.posters.delay + index * timing.posters.stagger) - elapsed, duration: seconds(timing.posters.duration), ease }}><img src={project.posterImage} alt="" width={600} height={1500} decoding="async" /></motion.div>)}</div>
+      <div className="intro-wordmark"><motion.div initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ delay: seconds(timing.title.delay) - elapsed, duration: seconds(timing.title.duration), ease }}><p>Ye Thiha<span>.</span></p></motion.div><motion.p className="intro-subtitle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: seconds(timing.subtitle.delay) - elapsed, duration: seconds(timing.subtitle.duration), ease }}>Full-Stack Developer · AI &amp; Automation</motion.p></div>
     </motion.div>
   </>, target);
 }

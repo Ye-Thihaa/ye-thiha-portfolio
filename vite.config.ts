@@ -4,6 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { contactNode } from "./server/contact-node";
 import { readContactEnvironment } from "./server/contact";
+import { injectIntroTiming } from "./server/intro-html";
 
 function contactApi(mode: string): Plugin {
   const env = readContactEnvironment({ ...loadEnv(mode, process.cwd(), ""), ...process.env });
@@ -35,7 +36,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), contactApi(mode), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), { name: "portfolio-intro-timing", transformIndexHtml: (html: string) => injectIntroTiming(html) }, contactApi(mode), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

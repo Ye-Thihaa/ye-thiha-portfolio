@@ -10,7 +10,7 @@
 .intro-wordmark > div > p { margin: 0; color: var(--ink); font: italic 400 clamp(3.75rem, 10vw, 8rem)/1.15 "Caveat Brush", cursive; letter-spacing: -.025em; }
 .intro-wordmark span { color: var(--muted-ink); }
 .intro-wordmark .intro-subtitle { margin: 1rem 0 0; max-width: 38ch; color: var(--ink); font: .75rem/1.8 "JetBrains Mono", monospace; }
-.intro-revealing #root :is(.site-header, .home-hero__content) { animation: intro-page-arrival .65s cubic-bezier(.22, 1, .36, 1) both; }
+.intro-revealing #root :is(.site-header, .home-hero__content) { animation: intro-page-arrival var(--intro-page-reveal-duration) var(--intro-entrance-ease) both; }
 @keyframes intro-page-arrival { from { opacity: .65; } to { opacity: 1; } }
 @media (max-width: 540px) { .intro-wordmark .intro-subtitle { font-size: .65rem; max-width: 30ch; } }
 @media (prefers-reduced-motion: reduce) { .intro-revealing #root :is(.site-header, .home-hero__content) { animation: none; } }

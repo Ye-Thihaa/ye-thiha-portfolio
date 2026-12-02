@@ -10,7 +10,8 @@
       .intro-pending #portfolio-intro { --canvas: #0a0a0a; --ink: #f1f1ef; --muted-ink: #aaa; display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: "JetBrains Mono", monospace; }
       .intro-revealing #portfolio-intro { background: transparent; }
       .intro-corner { position: absolute; z-index: 5; margin: 0; bottom: max(1.25rem, env(safe-area-inset-bottom)); font-size: .7rem; line-height: 1.6; }
-      .intro-progress { left: max(1rem, env(safe-area-inset-left)); color: var(--muted-ink); }
+      .intro-progress { left: max(1rem, env(safe-area-inset-left)); color: var(--muted-ink); animation: intro-progress-appear var(--intro-progress-fade-duration) var(--intro-entrance-ease) var(--intro-progress-delay) both; }
+      @keyframes intro-progress-appear { from { opacity: 0; } to { opacity: 1; } }
       .intro-progress output { display: block; font-variant-numeric: tabular-nums; }
       .intro-skip { right: max(1rem, env(safe-area-inset-right)); min-width: 64px; min-height: 44px; padding: .6rem; border: 1px solid #777; background: #0a0a0a; color: #f1f1ef; cursor: pointer; font: inherit; }
       .intro-skip:focus-visible { outline: 2px solid #f1f1ef; outline-offset: 4px; }
@@ -20,6 +21,7 @@
     </style>
     <script id="portfolio-intro-bootstrap">
       (() => {
+        const timing = window.__portfolioIntroTiming = __PORTFOLIO_INTRO_TIMING__;
         const key = "ye-thiha:intro:v1";
         let eligible = false;
         try {
@@ -29,6 +31,10 @@
         } catch { /* If storage is blocked, keep the page immediately usable. */ }
         if (!eligible) return;
         const html = document.documentElement;
+        html.style.setProperty("--intro-progress-delay", `${timing.progress.delay}ms`);
+        html.style.setProperty("--intro-progress-fade-duration", `${timing.progress.fadeDuration}ms`);
+        html.style.setProperty("--intro-page-reveal-duration", `${timing.curtain.duration}ms`);
+        html.style.setProperty("--intro-entrance-ease", `cubic-bezier(${timing.easing.entrance.join(",")})`);
         html.classList.add("intro-pending");
         let page, overlay, previousFocus, previousInert, previousAria, counterFrame;
         const controller = window.__portfolioIntro = {
@@ -47,9 +53,11 @@
             }
             document.getElementById("portfolio-intro-skip")?.focus({ preventScroll: true });
             const count = document.getElementById("portfolio-intro-count");
+            let lastValue = -1;
             function tick() {
-              const value = Math.min(100, Math.round((window.performance.now() - controller.startedAt) / 15.5));
-              if (count) count.textContent = `${value} / 100`;
+              const value = Math.max(0, Math.min(100, Math.round((window.performance.now() - controller.startedAt - timing.progress.delay) / timing.progress.duration * 100)));
+              if (count && value !== lastValue) count.textContent = `${value} / 100`;
+              lastValue = value;
               if (controller.active && value < 100) counterFrame = window.requestAnimationFrame(tick);
             }
             tick();
@@ -88,9 +96,9 @@
         document.addEventListener("keydown", keydown, true);
         document.addEventListener("visibilitychange", visibility);
         window.addEventListener("pagehide", hide);
-        const reveal = window.setTimeout(() => controller.reveal(), 1550);
-        const complete = window.setTimeout(() => controller.finish(), 2200);
-        const timeout = window.setTimeout(() => controller.finish("timeout"), 4000);
+        const reveal = window.setTimeout(() => controller.reveal(), timing.curtain.delay);
+        const complete = window.setTimeout(() => controller.finish(), timing.curtain.delay + timing.curtain.duration);
+        const timeout = window.setTimeout(() => controller.finish("timeout"), timing.watchdog.duration);
         const font = document.createElement("link");
         font.rel = "preload"; font.as = "font"; font.type = "font/woff2"; font.crossOrigin = "anonymous"; font.href = "/fonts/caveat-brush-latin.woff2";
         document.head.append(font);
