@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import { lazy, Suspense } from "react";
+import PortfolioIntro from "./components/PortfolioIntro";
 
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
@@ -28,6 +29,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <PortfolioIntro />
         <Suspense fallback={<div className="min-h-screen bg-background text-foreground grid place-items-center" role="status">Loading page…</div>}>
         <Routes>
           <Route path="/" element={<Index />} />

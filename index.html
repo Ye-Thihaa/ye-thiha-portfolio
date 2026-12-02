@@ -3,6 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style id="portfolio-intro-critical">
+      html { scrollbar-gutter: stable; }
+      #portfolio-intro { display: none; }
+      html.intro-pending, html.intro-pending body { overflow: hidden; }
+      .intro-pending #portfolio-intro { --canvas: #0a0a0a; --ink: #f1f1ef; --muted-ink: #aaa; display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: "JetBrains Mono", monospace; }
+      .intro-revealing #portfolio-intro { background: transparent; }
+      .intro-corner { position: absolute; z-index: 5; margin: 0; bottom: max(1.25rem, env(safe-area-inset-bottom)); font-size: .7rem; line-height: 1.6; }
+      .intro-progress { left: max(1rem, env(safe-area-inset-left)); color: var(--muted-ink); }
+      .intro-progress output { display: block; font-variant-numeric: tabular-nums; }
+      .intro-skip { right: max(1rem, env(safe-area-inset-right)); min-width: 64px; min-height: 44px; padding: .6rem; border: 1px solid #777; background: #0a0a0a; color: #f1f1ef; cursor: pointer; font: inherit; }
+      .intro-skip:focus-visible { outline: 2px solid #f1f1ef; outline-offset: 4px; }
+      .intro-skip:hover { background: #222; }
+      .intro-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      @media (prefers-reduced-motion: reduce) { .intro-pending #portfolio-intro { display: none; } }
+    </style>
+    <script id="portfolio-intro-bootstrap">
+      (() => {
+        const key = "ye-thiha:intro:v1";
+        let eligible = false;
+        try {
+          const seen = window.sessionStorage.getItem(key);
+          window.sessionStorage.setItem(key, "seen");
+          eligible = !seen && window.location.pathname === "/" && !window.location.hash && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        } catch { /* If storage is blocked, keep the page immediately usable. */ }
+        if (!eligible) return;
+        const html = document.documentElement;
+        html.classList.add("intro-pending");
+        let page, overlay, previousFocus, previousInert, previousAria, counterFrame;
+        const controller = window.__portfolioIntro = {
+          active: true,
+          startedAt: window.performance.now(),
+          attach() {
+            if (!controller.active || page) return;
+            page = document.getElementById("root");
+            overlay = document.getElementById("portfolio-intro");
+            previousFocus = document.activeElement;
+            if (page) {
+              previousInert = page.inert;
+              previousAria = page.getAttribute("aria-hidden");
+              page.inert = true;
+              page.setAttribute("aria-hidden", "true");
+            }
+            document.getElementById("portfolio-intro-skip")?.focus({ preventScroll: true });
+            const count = document.getElementById("portfolio-intro-count");
+            function tick() {
+              const value = Math.min(100, Math.round((window.performance.now() - controller.startedAt) / 15.5));
+              if (count) count.textContent = `${value} / 100`;
+              if (controller.active && value < 100) counterFrame = window.requestAnimationFrame(tick);
+            }
+            tick();
+          },
+          reveal() { if (controller.active && document.getElementById("portfolio-intro-art")?.hasChildNodes()) html.classList.add("intro-revealing"); },
+          finish(reason = "complete") {
+            if (!controller.active) return;
+            controller.active = false;
+            window.clearTimeout(timeout);
+            window.clearTimeout(complete);
+            window.clearTimeout(reveal);
+            window.cancelAnimationFrame(counterFrame);
+            const restoreFocus = overlay?.contains(document.activeElement);
+            html.classList.remove("intro-pending", "intro-revealing");
+            if (page) {
+              page.inert = previousInert;
+              if (previousAria === null) page.removeAttribute("aria-hidden");
+              else page.setAttribute("aria-hidden", previousAria);
+            }
+            document.removeEventListener("click", skip, true);
+            document.removeEventListener("keydown", keydown, true);
+            document.removeEventListener("visibilitychange", visibility);
+            window.removeEventListener("pagehide", hide);
+            if (restoreFocus) {
+              const target = previousFocus && previousFocus !== document.body && previousFocus.isConnected ? previousFocus : document.getElementById("main-content") || page;
+              target?.focus({ preventScroll: true });
+            }
+            window.dispatchEvent(new CustomEvent("portfolio:intro-end", { detail: reason }));
+          }
+        };
+        function skip(event) { event.preventDefault(); event.stopPropagation(); controller.finish("skip"); }
+        function keydown(event) { if (["Escape", "Enter", "Tab"].includes(event.key)) skip(event); }
+        function visibility() { if (document.hidden) controller.finish("hidden"); }
+        function hide() { controller.finish("navigation"); }
+        document.addEventListener("click", skip, true);
+        document.addEventListener("keydown", keydown, true);
+        document.addEventListener("visibilitychange", visibility);
+        window.addEventListener("pagehide", hide);
+        const reveal = window.setTimeout(() => controller.reveal(), 1550);
+        const complete = window.setTimeout(() => controller.finish(), 2200);
+        const timeout = window.setTimeout(() => controller.finish("timeout"), 4000);
+        const font = document.createElement("link");
+        font.rel = "preload"; font.as = "font"; font.type = "font/woff2"; font.crossOrigin = "anonymous"; font.href = "/fonts/caveat-brush-latin.woff2";
+        document.head.append(font);
+      })();
+    </script>
     <script>
       try {
         const choice = localStorage.getItem("theme");
@@ -76,7 +169,14 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" tabindex="-1"></div>
+    <div id="portfolio-intro" role="region" aria-label="Portfolio introduction">
+      <div id="portfolio-intro-art" aria-hidden="true"></div>
+      <p class="intro-progress intro-corner" aria-hidden="true">Loading portfolio<output id="portfolio-intro-count">0 / 100</output></p>
+      <p class="intro-sr-only">Portfolio introduction. Press Escape or Enter to skip.</p>
+      <button id="portfolio-intro-skip" class="intro-skip intro-corner" type="button" aria-label="Skip introduction">Skip</button>
+    </div>
+    <script>window.__portfolioIntro?.attach();</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
