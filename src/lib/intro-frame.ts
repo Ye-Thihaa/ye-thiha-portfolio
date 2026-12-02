@@ -2,7 +2,7 @@ import { cubicBezier } from "framer-motion";
 import type { getIntroTiming } from "./portfolio-intro";
 
 export const BOOT_LINES = ["> booting portfolio...", "> loading stack: React · TypeScript · n8n", "> ready."];
-export const INTRO_ROLES = ["Full-Stack Developer", "AI & Automation", "Based in Yangon"];
+export const INTRO_ROLES = ["Software Engineer", "AI & Automation", "Based in Yangon"];
 type Timing = ReturnType<typeof getIntroTiming>;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 

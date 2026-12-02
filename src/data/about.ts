@@ -28,13 +28,13 @@ const exam = project("Exam Room Generator", "exam-room-generator");
 
 export const about: AboutContent = {
   name: "Ye Thiha", heading: "About", prologue: "Prologue",
-  identity: "Full-stack developer and final-year CS student in Yangon",
+  identity: "Software engineer and final-year CS student in Yangon",
   story: ["[TODO: share what drew you to software engineering and the problems you enjoy solving.]", "[TODO: add a short story about how you work, what you value, and what you want to build next.]"],
   portrait: { src: "/images/ye-thiha.jpg", srcSet: "/images/ye-thiha-800.jpg 450w, /images/ye-thiha.jpg 675w", width: 675, height: 1200, objectPosition: "48% center", alt: "Portrait of Ye Thiha", placeholder: "Portrait unavailable" },
   actions: { resume: "/resume.pdf", contact: "/contact", resumeLabel: "Download Resume", contactLabel: "Let's talk" },
   seo: {
-    title: "About Ye Thiha | Full-Stack Developer",
-    description: "Meet Ye Thiha, a full-stack developer and final-year Computer Science (Software Engineering) student at UIT in Yangon, Myanmar. Explore his education, skills, and projects.",
+    title: "About Ye Thiha | Software Engineer",
+    description: "Meet Ye Thiha, a software engineer and final-year Computer Science (Software Engineering) student at UIT in Yangon, Myanmar. Explore his education, skills, and projects.",
     url: "https://ysurf.online/about",
     sameAs: ["https://github.com/Ye-Thihaa", "https://linkedin.com/in/ye-thihaa"],
   },
@@ -86,7 +86,7 @@ export const about: AboutContent = {
 
 export const aboutPerson = {
   "@context": "https://schema.org", "@type": "Person", name: about.name,
-  jobTitle: "Full-stack developer", url: "https://ysurf.online/", sameAs: about.seo.sameAs,
+  jobTitle: "Software engineer", url: "https://ysurf.online/", sameAs: about.seo.sameAs,
   description: about.identity,
   image: "https://yethiha.vercel.app/images/ye-thiha.jpg",
   affiliation: { "@type": "EducationalOrganization", name: "UIT", address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" } },

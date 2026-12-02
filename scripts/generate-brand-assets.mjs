@@ -53,7 +53,7 @@ const social = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630
 <svg x="80" y="64" width="80" height="80" viewBox="0 0 32 32">${icon().replace(/^<svg[^>]*>|<\/svg>\n?$/g, "")}</svg>
 ${outline(mono, "PORTFOLIO", 184, 115, 20, "#aaa")}
 ${outline(mono, name, 80, 312, nameSize, "#fff")}<circle cx="${nameEnd + 22}" cy="302" r="7" fill="#9a9a9a"/>
-${outline(sans, "Full-Stack Developer · AI & Automation · Yangon", 80, 382, 32, "#bbb")}
+${outline(sans, "Software Engineer · AI & Automation · Yangon", 80, 382, 32, "#bbb")}
 <path d="M80 490H1120" stroke="#555"/>
 ${outline(mono, "SYSTEMS. INTERFACES. USEFUL SOFTWARE.", 80, 546, 18, "#aaa")}
 ${outline(mono, "yethiha.vercel.app", 895, 546, 18, "#aaa")}

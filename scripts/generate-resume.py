@@ -41,7 +41,7 @@ MAIN_W = W - MAIN_X - MARGIN
 def generate(destination: Path):
     destination.parent.mkdir(parents=True, exist_ok=True)
     doc = canvas.Canvas(str(destination), pagesize=A4, pageCompression=1)
-    doc.setTitle("Ye Thiha | Full-Stack Developer Resume")
+    doc.setTitle("Ye Thiha | Software Engineer Resume")
     doc.setAuthor(DATA["full_name"])
     doc.setSubject("Software engineering student - selected projects and technical skills")
     doc.setCreator("Ye Thiha portfolio resume generator")
