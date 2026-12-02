@@ -6,7 +6,7 @@ The featured gallery reads `src/data/projects.ts` directly. Its order follows th
 
 The portrait and grouped skills come from `src/data/about.ts`, keeping them in sync with About. Supply WebP/AVIF portrait files and an optional responsive `srcSet` there. Image dimensions and the typing line reserve their layout space. This Vite app uses native responsive images rather than Next.js image APIs.
 
-The Home service cards, service panels, and Contact dropdown all read `src/data/services.ts`. Home links open `/services#<slug>`; service quote links prefill `/contact?type=project&service=<slug>`. Confirm draft delivery ranges, project-specific tools, and support terms in that file before publication. The portrait is the only remaining visible Home TODO.
+The Home service cards, service panels, and Contact dropdown all read `src/data/services.ts`. Home links open `/services#<slug>`; service quote links prefill `/contact?type=project&service=<slug>`. Confirm draft delivery ranges, project-specific tools, and support terms in that file before publication. Home has no remaining visible TODOs.
 
 Automation lists n8n and links to `/services#chatbot-automation` until its project slugs are supplied. The typewriter reserves space with an invisible, aria-hidden copy and supplies one screen-reader-only label; only the animated copy is visible.
 

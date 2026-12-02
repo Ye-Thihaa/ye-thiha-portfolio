@@ -6,7 +6,9 @@ Replace the `[TODO: ...]` values with verified details. The four chapter layouts
 
 ## Portrait
 
-Add your portrait to `public/`, preferably as WebP or AVIF. Set `portrait.src` to its public path, for example `/ye-thiha.webp`. Optional `portrait.srcSet` accepts responsive variants, such as `/ye-thiha-300.webp 300w, /ye-thiha-600.webp 600w`. The strip reserves a 1:3.5 frame, converts the image to grayscale, and keeps the same dimensions if loading fails. Set `portrait.alt` to an accurate description. Leave `src: null` until the real photo is ready.
+The supplied portrait is optimized as `public/images/ye-thiha.jpg` (675 × 1200, 141 KB), with a smaller `ye-thiha-800.jpg` variant (450 × 800, 69 KB). Both strip images read the shared `portrait` record in `src/data/about.ts`. Its width/height describe the source image; CSS reserves the existing 1:3.5 strip, uses cover cropping, grayscale, and a subtle gradient. `objectPosition` keeps the face visible, and `srcSet` avoids serving the largest file when the smaller image is sufficient. The `sizes` values account for the extra image width needed by the tall cover crop.
+
+Home loads the image lazily; About loads the hero portrait eagerly. Person JSON-LD references the full portrait on `yethiha.vercel.app`; the existing wide Open Graph cards remain suited to social previews. Optimized JPEGs omit the original EXIF metadata. The original file remains at its supplied path.
 
 This repository uses Vite, so the page uses a native responsive image rather than Next.js APIs.
 

@@ -35,7 +35,7 @@ export default function About() {
       <Reveal className="about-hero">
         <div className="about-hero__row">
           <figure className="about-portrait">
-            {about.portrait.src && !photoFailed ? <img src={about.portrait.src} srcSet={about.portrait.srcSet} sizes="(max-width: 600px) 160px, 210px" width="600" height="2100" alt={about.portrait.alt} fetchPriority="high" decoding="async" onError={() => setPhotoFailed(true)} /> : <div className="about-portrait__placeholder"><span aria-hidden="true">YT</span><p>{about.portrait.placeholder}</p></div>}
+            {about.portrait.src && !photoFailed ? <img src={about.portrait.src} srcSet={about.portrait.srcSet} sizes="(max-width: 600px) 285px, 420px" width={about.portrait.width} height={about.portrait.height} style={{ objectPosition: about.portrait.objectPosition }} alt={about.portrait.alt} loading="eager" decoding="async" onError={() => setPhotoFailed(true)} /> : <div className="about-portrait__placeholder"><span aria-hidden="true">YT</span><p>{about.portrait.placeholder}</p></div>}
             <span className="about-portrait__overlay" aria-hidden="true" />
             <figcaption>{about.name}</figcaption>
           </figure>
