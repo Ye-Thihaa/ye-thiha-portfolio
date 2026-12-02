@@ -1,6 +1,6 @@
 # Navigation and theme
 
-`src/components/Navbar.tsx` uses the existing PixelLogo Y mark, a shared Framer Motion underline, and the links from `src/data/site.ts`. The header is transparent at the top, gains a translucent surface after 24px, and hides on downward scrolling past 96px. Upward scrolling or keyboard focus reveals it. Header heights are fixed at 72px and 64px, independent of document flow.
+`src/components/Navbar.tsx` uses only the text wordmark, a shared Framer Motion underline, and the links from `src/data/site.ts`. The wordmark aligns with the Home content gutter at each breakpoint. The header is transparent at the top, gains a translucent surface after 24px, and hides on downward scrolling past 96px. Upward scrolling or keyboard focus reveals it. Header heights are fixed at 72px and 64px, independent of document flow.
 
 Below 768px the navigation opens as a native modal dialog. The browser traps focus and handles Escape and trigger restoration; the component locks body scrolling and closes on location changes or a desktop resize. No single-page section anchors appear in the navigation, so active states follow routes; project hashes keep Projects active.
 

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Thin progress bar at the top of the page showing scroll depth.
- * Pure CSS/DOM — no deps. Syncs with FloatingYModel's scroll state visually.
+ * Pure CSS/DOM — no dependencies.
  */
 const ScrollProgress = () => {
   const barRef = useRef<HTMLDivElement>(null);
