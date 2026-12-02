@@ -10,7 +10,7 @@ export const services: ServiceOffer[] = [
     deliverables: ["A responsive interface built around your core user flows.", "Database design and API integrations where the project needs them.", "Deployment, setup notes, and a walkthrough so you can take over with confidence."],
     timeline: "I estimate the schedule after we agree on the pages, integrations, and release scope. [TODO: confirm typical delivery range]",
     tech: ["React", "TypeScript", "Astro", "Node.js", "Next.js", "[TODO: confirm framework, database, and hosting for your scope]"],
-    projectSlugs: ["devhabit", "keyburm", "exam-room-generator"],
+    projectSlugs: ["devhabit", "devmatch", "a-yate-sitt", "exam-room-generator"],
   },
   {
     slug: "mobile-apps", chapter: 2, title: "Mobile App Development", category: "From idea to release", motif: "[▯]",
@@ -28,7 +28,7 @@ export const services: ServiceOffer[] = [
     deliverables: ["A chatbot conversation flow built around the task people need to complete.", "n8n workflows connecting the agreed tools, with practical error handling.", "Setup documentation and a walkthrough of the workflow and its handover."],
     timeline: "I map the workflow first, then estimate around the integrations and testing needed. [TODO: confirm typical delivery range]",
     tech: ["n8n", "Telegram", "Messenger", "Node.js", "[TODO: confirm APIs, model provider if needed, and hosting]"],
-    projectSlugs: ["fusion-11"], projectNote: "Fusion 11 includes an AI chatbot. [TODO: confirm project slugs demonstrating n8n, Telegram, and Messenger]",
+    projectSlugs: [], projectNote: "[TODO: confirm project slugs demonstrating implemented n8n workflows, Telegram, and Messenger chatbots]",
   },
   {
     slug: "seo-maintenance", chapter: 4, title: "SEO & Maintenance", category: "Keep improving", motif: "↗",

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1500" role="img" aria-labelledby="title desc">
+<title id="title">A Yate Sitt poster</title><desc id="desc">Schematic heat contours and cooling-center markers, not measured geospatial data or a product screenshot.</desc>
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#2a1b04"/><stop offset="1" stop-color="#11100c"/></linearGradient></defs><rect width="600" height="1500" fill="url(#b)"/>
+<g fill="none" stroke="#fbbf24" stroke-opacity=".55" stroke-width="3"><path d="M-40 450C140 260 300 660 640 410M-40 530C140 340 300 740 640 490M-40 610C140 420 300 820 640 570M-40 690C140 500 300 900 640 650M-40 770C140 580 300 980 640 730M-40 850C140 660 300 1060 640 810"/><circle cx="170" cy="535" r="35"/><circle cx="420" cy="750" r="35"/></g>
+<g fill="#fde68a"><circle cx="170" cy="535" r="7"/><circle cx="420" cy="750" r="7"/></g>
+<g fill="#fde68a" font-family="monospace" font-weight="700"><text x="55" y="1120" font-size="64">A YATE</text><text x="55" y="1190" font-size="72">SITT</text><text x="58" y="1265" font-size="22" letter-spacing="3">URBAN HEAT / 04</text></g></svg>

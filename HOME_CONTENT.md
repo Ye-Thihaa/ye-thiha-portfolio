@@ -2,7 +2,7 @@
 
 Edit profile branding, email, navigation, proof values, and the Prologue teaser in `src/data/site.ts`. The proof strip contains the supplied 40+ projects shipped and 20+ teams & collaborations; there is no count-up animation, only the existing reveal.
 
-The featured gallery reads `src/data/projects.ts` directly. Its order follows the chapter numbers: SwarmLens, DevHabit, Fusion 11, KeyBurm, Exam Room Generator. Clicking a poster opens `/projects#project=<slug>`.
+The featured gallery reads `src/data/projects.ts` directly. Its order follows the chapter numbers: SwarmLens, DevHabit, DevMatch, A Yate Sitt, Exam Room Generator. Clicking a poster opens `/projects#project=<slug>`.
 
 The portrait and grouped skills come from `src/data/about.ts`, keeping them in sync with About. Supply WebP/AVIF portrait files and an optional responsive `srcSet` there. Image dimensions and the typing line reserve their layout space. This Vite app uses native responsive images rather than Next.js image APIs.
 

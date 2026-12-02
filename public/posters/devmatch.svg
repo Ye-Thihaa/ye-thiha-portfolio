@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1500" role="img" aria-labelledby="title desc">
+<title id="title">DevMatch poster</title><desc id="desc">A schematic matching job requirements and candidate skills, not a product screenshot.</desc>
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#07231b"/><stop offset="1" stop-color="#09110e"/></linearGradient></defs>
+<rect width="600" height="1500" fill="url(#b)"/>
+<g fill="none" stroke="#86efac" stroke-opacity=".55" stroke-width="3"><rect x="65" y="430" width="160" height="110"/><rect x="65" y="650" width="160" height="110"/><rect x="375" y="430" width="160" height="110"/><rect x="375" y="650" width="160" height="110"/><path d="M225 485H375M225 705H375M225 485L375 705M225 705L375 485"/><circle cx="300" cy="595" r="55" fill="#09110e"/></g>
+<path d="M276 595l16 16 34-38" fill="none" stroke="#bbf7d0" stroke-width="6"/>
+<g fill="#dcfce7" font-family="monospace" font-weight="700"><text x="55" y="1120" font-size="72">DEV</text><text x="55" y="1190" font-size="72">MATCH</text></g><text x="58" y="1265" fill="#bbf7d0" font-family="monospace" font-size="22" letter-spacing="3">PROTOTYPE / 03</text></svg>
