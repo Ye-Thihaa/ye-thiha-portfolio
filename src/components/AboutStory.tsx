@@ -12,7 +12,7 @@ export default function AboutStory() {
       <div className="about-skill-tags">{group.skills.map((skill) => skill.projects.length ? <details key={skill.name}>
         <summary>{skill.name}<span aria-hidden="true"> +</span></summary>
         <ul>{skill.projects.map((project) => <li key={project.slug}><Link to={`/projects#project=${project.slug}`}>{project.title}</Link></li>)}</ul>
-      </details> : <span key={skill.name}>{skill.name}</span>)}</div>
+      </details> : skill.href ? <Link className="about-skill-link" key={skill.name} to={skill.href}>{skill.name}</Link> : <span key={skill.name}>{skill.name}</span>)}</div>
       {group.note && <p>{group.note}</p>}
     </div>)}
   </>;

@@ -60,7 +60,7 @@
 .about-skill-group h4 { font: .75rem "JetBrains Mono", monospace; color: var(--muted-ink); margin: 0 0 .65rem; }
 .about-skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }
 .about-skill-tags details { border: 1px solid var(--line-strong); }
-.about-skill-tags > span { border: 1px solid var(--line-strong); font-size: .875rem; padding: .7rem; min-height: 44px; }
+.about-skill-tags > span, .about-skill-tags > .about-skill-link { border: 1px solid var(--line-strong); font-size: .875rem; padding: .7rem; min-height: 44px; }
 .about-skill-tags summary { font-size: .875rem; cursor: pointer; padding: .7rem; min-height: 44px; }
 .about-skill-tags summary::marker { font-size: .65rem; }
 .about-skill-tags ul { list-style: none; margin: 0; padding: 0 .75rem .75rem; }

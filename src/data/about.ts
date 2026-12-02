@@ -1,4 +1,4 @@
-export interface AboutSkill { name: string; projects: { title: string; slug: string }[]; }
+export interface AboutSkill { name: string; projects: { title: string; slug: string }[]; href?: string; }
 export interface AboutChapter {
   slug: "education" | "skills" | "achievements" | "now";
   chapter: number;
@@ -63,6 +63,7 @@ export const about: AboutContent = {
         { name: "Supabase", projects: [exam] },
         { name: "Firebase", projects: [] },
       ] },
+      { area: "Automation", skills: [{ name: "n8n", projects: [], href: "/services#chatbot-automation" }] },
       { area: "DevOps", skills: [
         { name: "GitHub", projects: [] },
         { name: "Vercel", projects: [devhabit] },

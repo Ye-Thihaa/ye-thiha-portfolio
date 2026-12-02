@@ -21,17 +21,9 @@ export const home = {
   typing: "Full-Stack Developer · AI & Automation · Yangon",
   tagline: "I architect scalable systems and craft precise software solutions. From database design to pixel-perfect interfaces, I solve problems that matter.",
   proof: [
-    { label: "Projects shipped", value: "[TODO: number]" },
-    { label: "Hackathons", value: "[TODO: number]" },
-    { label: "Teams & collaborations", value: "[TODO: number]" },
-    { label: "People reached", value: "[TODO: number]" },
+    { label: "Projects shipped", value: "40+" },
+    { label: "Teams & collaborations", value: "20+" },
   ],
-  services: [
-    { title: "Full-Stack Web Apps", description: "From database design to a clear, usable interface." },
-    { title: "AI Chatbots & Automation", description: "Useful AI interfaces and workflows that reduce repetitive work." },
-    { title: "Dashboards & Data Tools", description: "Turn complex data and admin tasks into focused tools." },
-  ],
-  servicesNote: "[TODO: confirm service names and descriptions]",
-  prologue: ["I'm Ye Thiha, a full-stack developer and final-year Computer Science (Software Engineering) student at UIT in Yangon.", "[TODO: add one sentence about what motivates your work.]"],
+  prologue: ["I'm Ye Thiha, a full-stack developer and final-year Computer Science (Software Engineering) student at UIT in Yangon.", "I'm motivated by using technology and creativity to solve real-world problems, continuously learn new skills, and build meaningful applications that make people's lives easier."],
   closing: "Let's build something exceptional.",
 };
